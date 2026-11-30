@@ -37,9 +37,9 @@ Sigue el patrón que usan las agencias que trabajan con Claude: Claude reúne da
      - El castell de la Ventosa y paseos desde el Bedorc (Anoia Turisme lo documenta: castell-del-bedorc; falta una fuente oficial de rutas a pie).
      - El castell de Claramunt (cerrado «hasta nuevo aviso» por el incendio de julio de 2026, según patrimoni.gencat.cat: esperar a que reabra).
      - Vilafranca del Penedès: el Vinseum y el mercado.
-     - Sant Jeroni a pie desde el monasterio, paso a paso.
      - La vendimia 2027 en el Penedès (cuando haya fechas).
      - Setmana Santa 2027 en Montserrat (cuando la abadía publique horarios).
+     - Las cabalgatas de Reyes del 5 de enero en Piera, Sant Sadurní, Igualada y Vilafranca (cuando los ayuntamientos publiquen recorrido y hora).
 
 3. **Comprobar la web publicada**:
    - `curl` a `https://casavellarural.com/robots.txt`, `/sitemap.xml`, `/llms.txt`, `/es/`, `/en/`: todo 200, con el tipo correcto.

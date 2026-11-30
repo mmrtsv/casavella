@@ -129,6 +129,38 @@
       "url": "https://www.martorell.cat/nadal"
     },
     {
+      "from": "2026-12-12",
+      "place": "Vilafranca del Penedès",
+      "minutes": 25,
+      "title": {
+        "ca": "1a Festa de la Tòfona al Penedès",
+        "es": "1.ª Fiesta de la Trufa en el Penedès",
+        "en": "First Penedès Truffle Festival"
+      },
+      "text": {
+        "ca": "Mercat de tòfona negra a la plaça Jaume I, de 9.30 a 14.30 h, amb venda directa dels productors, tastos de vi i cava i un taller de maridatge (10 €).",
+        "es": "Mercado de trufa negra en la plaza Jaume I, de 9.30 a 14.30 h, con venta directa de los productores, catas de vino y cava y un taller de maridaje (10 €).",
+        "en": "Black truffle market in Plaça Jaume I, 9.30 am to 2.30 pm, with growers selling direct, wine and cava tastings and a pairing workshop (€10)."
+      },
+      "url": "https://www.penedesturisme.cat/ca/activitat/1a-festa-de-la-tofona-al-penedes"
+    },
+    {
+      "from": "2026-12-12",
+      "place": "Sant Sadurní d'Anoia",
+      "minutes": 15,
+      "title": {
+        "ca": "Escumosos i pernil ibèric amb Xavi Roig",
+        "es": "Espumosos y jamón ibérico con Xavi Roig",
+        "en": "Sparkling wines and Iberian ham with Xavi Roig"
+      },
+      "text": {
+        "ca": "Tast d'escumosos amb pernil ibèric a Cal Feru, de 18 a 20 h, organitzat per Territori Efervescent. 52 €.",
+        "es": "Cata de espumosos con jamón ibérico en Cal Feru, de 18 a 20 h, organizada por Territori Efervescent. 52 €.",
+        "en": "A tasting of sparkling wines with Iberian ham at Cal Feru, 6 to 8 pm, run by Territori Efervescent. €52."
+      },
+      "url": "https://santsadurni.cat/document.php?id=24105"
+    },
+    {
       "from": "2026-12-13",
       "place": "Gelida",
       "title": {
@@ -158,6 +190,38 @@
         "en": "The Companyia Centre de Dansa de Catalunya dances The Nutcracker at the Teatre La Lliga at 6 pm, followed by the switching on of the Christmas lights. Tickets 16 € (members 12 €)."
       },
       "url": "https://www.societatlalliga.com/producte/el-trencanous/"
+    },
+    {
+      "from": "2026-12-13",
+      "place": "Sant Sadurní d'Anoia",
+      "minutes": 15,
+      "title": {
+        "ca": "Mercat de Nadal al Celler Kripta",
+        "es": "Mercado de Navidad en el Celler Kripta",
+        "en": "Christmas market at Celler Kripta"
+      },
+      "text": {
+        "ca": "Mercat de Nadal dins d'un celler de cava, de 11 a 15 h. Entrada lliure.",
+        "es": "Mercado de Navidad dentro de una bodega de cava, de 11 a 15 h. Entrada libre.",
+        "en": "A Christmas market inside a cava cellar, 11 am to 3 pm. Free entry."
+      },
+      "url": "https://santsadurni.cat/document.php?id=24141"
+    },
+    {
+      "from": "2026-12-13",
+      "place": "Vilafranca del Penedès",
+      "minutes": 25,
+      "title": {
+        "ca": "Ruta modernista teatralitzada",
+        "es": "Ruta modernista teatralizada",
+        "en": "Modernisme walk with actors"
+      },
+      "text": {
+        "ca": "Ruta guiada i teatralitzada pel modernisme de Vilafranca, de 10.30 a 13 h des de l'Oficina de Turisme, amb l'interior de la Casa Miró i la Casa Freixedas i una copa de vi al final. Cal reservar.",
+        "es": "Ruta guiada y teatralizada por el modernismo de Vilafranca, de 10.30 a 13 h desde la Oficina de Turismo, con el interior de la Casa Miró y la Casa Freixedas y una copa de vino al final. Hay que reservar.",
+        "en": "A guided walk with actors through Vilafranca's Modernisme, 10.30 am to 1 pm from the tourist office, inside Casa Miró and Casa Freixedas, with a glass of wine at the end. Booking needed."
+      },
+      "url": "https://www.penedesturisme.cat/ca/activitat/ruta-modernista-teatralitzada"
     },
     {
       "from": "2026-12-18",
@@ -274,6 +338,22 @@
       "url": "https://www.societatlalliga.com/producte/els-pastorets-lestel-de-natzaret-nadal-2026/"
     },
     {
+      "from": "2026-12-25",
+      "place": "Sant Sadurní d'Anoia",
+      "minutes": 15,
+      "title": {
+        "ca": "Concert de Nadal de la Coral Sant Sadurní",
+        "es": "Concierto de Navidad de la Coral Sant Sadurní",
+        "en": "Coral Sant Sadurní Christmas concert"
+      },
+      "text": {
+        "ca": "El concert de Nadal de la coral del poble a l'església parroquial, a les 20 h. 15 €.",
+        "es": "El concierto de Navidad del coro del pueblo en la iglesia parroquial, a las 20 h. 15 €.",
+        "en": "The town choir's Christmas concert in the parish church, at 8 pm. €15."
+      },
+      "url": "https://santsadurni.cat/document.php?id=24142"
+    },
+    {
       "from": "2026-12-31",
       "place": "Sant Sadurní d'Anoia",
       "minutes": 15,
@@ -288,6 +368,21 @@
         "en": "The twelve grapes in the town hall square at 11.55 pm, followed by a party. Free."
       },
       "url": "https://santsadurni.cat/document.php?id=24118"
+    },
+    {
+      "from": "2027-01-03",
+      "place": "Igualada",
+      "title": {
+        "ca": "Gran gala de valsos i obertures",
+        "es": "Gran gala de valses y oberturas",
+        "en": "Waltz and overture gala"
+      },
+      "text": {
+        "ca": "L'Orquestra Terres de Marca, dirigida per Josep Miquel Mindán, toca valsos dels Strauss i obertures al Teatre Municipal l'Ateneu, a les 18 h. 20 €.",
+        "es": "La Orquestra Terres de Marca, dirigida por Josep Miquel Mindán, toca valses de los Strauss y oberturas en el Teatre Municipal l'Ateneu, a las 18 h. 20 €.",
+        "en": "The Orquestra Terres de Marca, conducted by Josep Miquel Mindán, plays Strauss waltzes and overtures at the Teatre Municipal l'Ateneu, at 6 pm. €20."
+      },
+      "url": "https://surtdecasa.cat/centre/agenda/2027/gran-gala-de-valsos-i-obertures/271475"
     },
     {
       "from": "2027-01-05",

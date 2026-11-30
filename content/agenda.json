@@ -1,22 +1,6 @@
 {
-  "updated": "2026-11-23",
+  "updated": "2026-11-30",
   "items": [
-    {
-      "from": "2026-10-03",
-      "to": "2026-11-28",
-      "place": "Piera",
-      "title": {
-        "ca": "Concurs de Teatre Amateur Vila de Piera",
-        "es": "Concurso de Teatro Amateur Vila de Piera",
-        "en": "Vila de Piera Amateur Theatre Competition"
-      },
-      "text": {
-        "ca": "La 50a edició al Teatre Foment: nou companyies de tot Catalunya, els dissabtes a les 19 h.",
-        "es": "La 50.ª edición en el Teatre Foment: nueve compañías de toda Cataluña, los sábados a las 19 h.",
-        "en": "The 50th edition at Teatre Foment: nine companies from across Catalonia, on Saturdays at 7 pm."
-      },
-      "url": "https://surtdecasa.cat/centre/agenda/2026/50e-concurs-de-teatre-amateur/270481"
-    },
     {
       "from": "2026-11-27",
       "to": "2026-12-01",
@@ -33,113 +17,6 @@
         "en": "Five days of festivities: sardanes in the Caves Codorniu gardens on Saturday at noon, the festival parade on Sunday at 11 am, the Penedès book fair on Sunday from 10 am to 2 pm, and fireworks in the town hall square."
       },
       "url": "https://santsadurni.cat/document.php?id=23990"
-    },
-    {
-      "from": "2026-11-27",
-      "to": "2026-11-29",
-      "place": "Santa Margarida i els Monjos",
-      "title": {
-        "ca": "Mercat de Nadal dels Monjos",
-        "es": "Mercado de Navidad de Els Monjos",
-        "en": "Els Monjos Christmas market"
-      },
-      "text": {
-        "ca": "Casetes de fusta a l'entrada del poble, amb zona gastronòmica els tres dies, jocs, espectacles i un trenet. Accés gratuït.",
-        "es": "Casetas de madera a la entrada del pueblo, con zona gastronómica los tres días, juegos, espectáculos y un trenecito. Acceso gratuito.",
-        "en": "Wooden stalls at the entrance to the village, with food all three days, games, shows and a little train. Free entry."
-      },
-      "url": "https://www.penedesturisme.cat/ca/activitat/mercat-de-nadal-santa-margarida-i-els-monjos"
-    },
-    {
-      "from": "2026-11-27",
-      "place": "Igualada",
-      "title": {
-        "ca": "Batecs de Nadal, l'encesa de llums",
-        "es": "Batecs de Nadal, el encendido de luces",
-        "en": "Batecs de Nadal, the Christmas lights switch-on"
-      },
-      "text": {
-        "ca": "Espectacle a la façana de l'Ajuntament a les 20 h en què el públic participa amb un element lluminós, i en acabar, concert nadalenc.",
-        "es": "Espectáculo en la fachada del Ayuntamiento a las 20 h en el que el público participa con un elemento luminoso, y al terminar, concierto navideño.",
-        "en": "A show on the town hall façade at 8 pm in which the audience joins in with a small light, followed by a Christmas concert."
-      },
-      "url": "https://www.igualada.cat/ca/noticies/201cbatecs-de-nadal201d-encendra-les-llums-de-nadal-des-de-la-placa-de-l2019ajuntament"
-    },
-    {
-      "from": "2026-11-28",
-      "place": "Avinyonet del Penedès",
-      "title": {
-        "ca": "Caminada entre vinyes a Mas Comtal",
-        "es": "Caminata entre viñas en Mas Comtal",
-        "en": "Vineyard walk at Mas Comtal"
-      },
-      "text": {
-        "ca": "Sortida a les 9 h del celler Mas Comtal per caminar entre vinyes fins al monestir de Sant Sebastià dels Gorgs, amb esmorzar i visita abans de tornar. 33 €.",
-        "es": "Salida a las 9 h de la bodega Mas Comtal para caminar entre viñas hasta el monasterio de Sant Sebastià dels Gorgs, con desayuno y visita antes de volver. 33 €.",
-        "en": "A walk from the Mas Comtal winery at 9 am through the vineyards to the monastery of Sant Sebastià dels Gorgs, with breakfast and a visit before heading back. 33 €."
-      },
-      "url": "https://www.penedesturisme.cat/ca/activitat/caminada-entre-vinyes-historia-i-vins"
-    },
-    {
-      "from": "2026-11-28",
-      "place": "Gelida",
-      "title": {
-        "ca": "Strafalari, del Mag Lari",
-        "es": "Strafalari, del Mag Lari",
-        "en": "Strafalari, by Mag Lari"
-      },
-      "text": {
-        "ca": "L'espectacle de màgia i humor del Mag Lari al Saló d'Espectacles UCG, a les 18 h. Entrades a 12 € anticipades i 15 € a taquilla.",
-        "es": "El espectáculo de magia y humor del Mag Lari en el Saló d'Espectacles UCG, a las 18 h. Entradas a 12 € anticipadas y 15 € en taquilla.",
-        "en": "Mag Lari's magic and comedy show at the Saló d'Espectacles UCG, at 6 pm. Tickets 12 € in advance, 15 € at the door."
-      },
-      "url": "https://surtdecasa.cat/penedes/agenda/2026/espectacle-strafalari/270642"
-    },
-    {
-      "from": "2026-11-28",
-      "place": "Vilafranca del Penedès",
-      "minutes": 25,
-      "title": {
-        "ca": "Concert d'Els Amics de les Arts",
-        "es": "Concierto de Els Amics de les Arts",
-        "en": "Els Amics de les Arts in concert"
-      },
-      "text": {
-        "ca": "El grup català a l'Auditori Maria Rosa Juncosa, a les 22 h. Entrades a 30 €.",
-        "es": "El grupo catalán en el Auditori Maria Rosa Juncosa, a las 22 h. Entradas a 30 €.",
-        "en": "The Catalan band at the Auditori Maria Rosa Juncosa, at 10 pm. Tickets 30 €."
-      },
-      "url": "https://surtdecasa.cat/penedes/agenda/2026/concert-dels-amics-de-les-arts/271811"
-    },
-    {
-      "from": "2026-11-29",
-      "place": "Gelida",
-      "title": {
-        "ca": "Ruta modernista de Gelida",
-        "es": "Ruta modernista de Gelida",
-        "en": "Gelida Modernist walk"
-      },
-      "text": {
-        "ca": "Visita guiada per nou cases modernistes del nucli antic, de 12.30 a 14 h des de la plaça de l'Església. 3 € (reduïda 2,50 €, gratis fins a 9 anys), cal reservar. Es pot combinar amb la visita al castell de les 10.30 h.",
-        "es": "Visita guiada por nueve casas modernistas del casco antiguo, de 12.30 a 14 h desde la plaza de l'Església. 3 € (reducida 2,50 €, gratis hasta 9 años), hay que reservar. Se puede combinar con la visita al castillo de las 10.30 h.",
-        "en": "A guided walk past nine Modernist houses in the old town, 12.30 to 2 pm from Plaça de l'Església. €3 (reduced €2.50, free under 9), booking required. It can be combined with the 10.30 am castle visit."
-      },
-      "url": "https://www.penedesturisme.cat/ca/activitat/ruta-modernista-de-gelida"
-    },
-    {
-      "from": "2026-11-29",
-      "place": "Igualada",
-      "title": {
-        "ca": "Rau-rau, espectacle familiar",
-        "es": "Rau-rau, espectáculo familiar",
-        "en": "Rau-rau, a family show"
-      },
-      "text": {
-        "ca": "Un àlbum de sorolls per als més petits al Teatre Municipal l'Ateneu, a les 12.15 h. Entrades a 8 i 6 €.",
-        "es": "Un álbum de sonidos para los más pequeños en el Teatre Municipal l'Ateneu, a las 12.15 h. Entradas a 8 y 6 €.",
-        "en": "An album of sounds for little children at the Teatre Municipal l'Ateneu, at 12.15 pm. Tickets 8 and 6 €."
-      },
-      "url": "https://surtdecasa.cat/centre/agenda/2026/espectacle-rau-rau/271468"
     },
     {
       "from": "2026-12-03",

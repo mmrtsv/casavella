@@ -115,6 +115,8 @@ export function Cancel() {
   const paid = b?.kind === 'paid';
   const pol = b?.policy || settings?.cancel;
   const before = b ? nightsBetween(TODAY, b.first) : 0;
+  // A stay already over that never happened (a no-show): cancelling it only takes it out of the figures
+  const gone = !!b && b.until <= TODAY;
   const due = b && paid && pol && b.amount != null ? refundDue(pol, b.amount, before) : null;
   useEffect(() => { setRefund(due != null ? String(due / 100) : ''); setErr(''); }, [key]);
   const submit = async () => {
@@ -130,10 +132,10 @@ export function Cancel() {
     <Dialog isOpen={!!b} onClose={closeCancel} title="Cancel·lar la reserva" size="sm"
       footer={<><Button variant="ghost" onPress={closeCancel}>No</Button><Save variant="danger" busy={busy} onPress={submit}>Cancel·la la reserva</Save></>}>
       {b && <>
-        <p className="text-sm">{b.name || b.title}, {stayName(b.stay)}. Les nits del {range(b.first, b.until)} quedaran lliures.</p>
+        <p className="text-sm">{b.name || b.title}, {stayName(b.stay)}. {gone ? `Les nits del ${range(b.first, b.until)} queden com a cancel·lades i deixen de comptar als ingressos.` : `Les nits del ${range(b.first, b.until)} quedaran lliures.`}</p>
         {paid && pol && (
           <p className="mt-3 rounded-2xl bg-default/60 px-4 py-3 text-sm text-muted">
-            {before <= 0 ? 'Arriba avui o ja és aquí.' : `Falten ${before === 1 ? '1 dia' : before + ' dies'} per al check-in.`} {b.policy ? 'Política que va acceptar' : 'Política actual'}: {policyText(pol)}{due != null ? ` Toca retornar ${euro(due)}.` : ''}
+            {gone ? "L'estada ja ha passat." : before <= 0 ? 'Arriba avui o ja és aquí.' : `Falten ${before === 1 ? '1 dia' : before + ' dies'} per al check-in.`} {b.policy ? 'Política que va acceptar' : 'Política actual'}: {policyText(pol)}{due != null ? ` Toca retornar ${euro(due)}.` : ''}
           </p>
         )}
         {paid && <Field label="Retornar a la targeta (€)" value={refund} onChange={setRefund} inputMode="decimal" help="0 si no se li retorna res." className="mt-4" />}

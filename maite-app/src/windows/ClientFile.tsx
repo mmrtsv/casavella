@@ -185,7 +185,6 @@ function PaymentInfo({ b }: { b: Booking }) {
 function BookingTab({ b }: { b: Booking }) {
   const S = useStore(s => s.settings);
   const pol = b.policy || S?.cancel;
-  const future = b.until >= TODAY;
   return (
     <div className="fade-in">
       <dl className="border-t border-separator">
@@ -218,7 +217,7 @@ function BookingTab({ b }: { b: Booking }) {
       <div className="mt-5 flex flex-wrap gap-2">
         {b.stripe && <a className={btn()} href={b.stripe} target="_blank" rel="noopener"><CreditCard size={15} />Stripe</a>}
         {b.link && <a className={btn()} href={b.link} target="_blank" rel="noopener"><CalendarDays size={15} />Google Calendar</a>}
-        {(b.kind === 'paid' || b.kind === 'manual') && future && <Button size="sm" variant="danger-soft" onPress={() => openCancel(keyOf(b))}>Cancel·la la reserva</Button>}
+        {(b.kind === 'paid' || b.kind === 'manual') && <Button size="sm" variant="danger-soft" onPress={() => openCancel(keyOf(b))}>Cancel·la la reserva</Button>}
       </div>
     </div>
   );

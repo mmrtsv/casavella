@@ -194,9 +194,9 @@ private fun TableRow(t: Table, onEdit: (() -> Unit)?, onCancel: (() -> Unit)?) {
     Divider()
 }
 
-/** A new table, or the one given (t) to change */
+/** A new table, or the one given (t) to change. onCancel: offered when changing a table, to cancel it instead (a table that never came) */
 @Composable
-private fun TableForm(cfg: RestaurantSettings, t: Table?, date0: String, tables: List<Table>, onClose: () -> Unit, onSaved: (Table) -> Unit) {
+private fun TableForm(cfg: RestaurantSettings, t: Table?, date0: String, tables: List<Table>, onClose: () -> Unit, onSaved: (Table) -> Unit, onCancel: ((Table) -> Unit)? = null) {
     var date by remember { mutableStateOf(t?.date ?: date0) }; var time by remember { mutableStateOf(t?.time ?: cfg.open.firstOrNull { it.take(10) == date0 }?.drop(11) ?: "21:00") }
     var people by remember { mutableStateOf(t?.people?.toString() ?: if (t == null) "2" else "") }; var name by remember { mutableStateOf(t?.name ?: "") }
     var phone by remember { mutableStateOf(t?.phone ?: "") }; var email by remember { mutableStateOf(t?.email ?: "") }
@@ -207,7 +207,7 @@ private fun TableForm(cfg: RestaurantSettings, t: Table?, date0: String, tables:
     val at = "${date}T$time"
     val taken = seated(tables.filter { !it.cancelled && it.id != t?.id && atOf(it) == at })
     FormSheet(if (t != null) "Canviar la taula" else "Nova taula", null, onClose, {
-        Btn("Cancel·la", onClose, look = Look.Ghost)
+        Btn(if (t != null && onCancel != null) "Tanca" else "Cancel·la", onClose, look = Look.Ghost)
         Spacer(Modifier.width(8.dp))
         Btn("Desa la taula", {
             busy = true; err = ""
@@ -234,6 +234,7 @@ private fun TableForm(cfg: RestaurantSettings, t: Table?, date0: String, tables:
         Choice("Via", source, if (source == "web") listOf("web" to "Web") + SOURCES else SOURCES, { source = it })
         Field("Comentaris", notes, { notes = it }, area = true, placeholder = "Al·lèrgies, cadira per al nadó…")
         ErrorNote(err)
+        if (t != null && onCancel != null) Btn("Cancel·la la taula", { onClose(); onCancel(t) }, look = Look.DangerSoft)
     }
 }
 
@@ -255,7 +256,7 @@ private fun CancelTable(t: Table, onClose: () -> Unit, onSaved: (Table) -> Unit)
             }
         }, look = Look.Danger, busy = busy, small = false)
     }) {
-        Text("Queda al calendari com a cancel·lada i les places tornen a quedar lliures. L'hoste no rep cap correu: avisa'l si cal.", style = Type.sm)
+        Text(if (t.date < TODAY) "Queda al calendari com a cancel·lada i deixa de comptar al cobrat." else "Queda al calendari com a cancel·lada i les places tornen a quedar lliures. L'hoste no rep cap correu: avisa'l si cal.", style = Type.sm)
     }
 }
 
@@ -320,6 +321,7 @@ private fun Paid(cfg: RestaurantSettings) {
 private fun PaidDay(cfg: RestaurantSettings, date: String, list: List<Table>, tables: List<Table>) {
     var edit by remember(date) { mutableStateOf<Map<String, String>>(emptyMap()) }
     var editing by remember { mutableStateOf<Table?>(null) }
+    var cancel by remember { mutableStateOf<Table?>(null) }
     var busy by remember { mutableStateOf("") }
     val scope = rememberCoroutineScope()
     fun shown(t: Table) = t.paid?.let { (it / 100.0).let { v -> if (v == Math.floor(v)) v.toLong().toString() else v.toString() }.replace('.', ',') } ?: ""
@@ -354,7 +356,8 @@ private fun PaidDay(cfg: RestaurantSettings, date: String, list: List<Table>, ta
             }
         }
     }
-    editing?.let { e -> TableForm(cfg, e, date, tables, { editing = null }) { Maite.setTable(it) } }
+    editing?.let { e -> TableForm(cfg, e, date, tables, { editing = null }, { Maite.setTable(it) }) { cancel = it } }
+    cancel?.let { t -> CancelTable(t, { cancel = null }) { Maite.setTable(it) } }
 }
 
 // ---------- Openings, seats and limits ----------

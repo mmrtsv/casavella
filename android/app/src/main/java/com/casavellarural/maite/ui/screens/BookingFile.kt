@@ -360,7 +360,7 @@ private fun BookingTab(b: Booking) {
     FlowRow(Modifier.padding(top = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         if (b.stripe.isNotEmpty()) Btn("Stripe", { open(context, b.stripe) }, look = Look.Secondary, icon = R.drawable.ic_credit_card)
         if (b.link.isNotEmpty()) Btn("Google Calendar", { open(context, b.link) }, look = Look.Secondary, icon = R.drawable.ic_calendar_days)
-        if ((b.kind == "paid" || b.kind == "manual") && b.until >= TODAY) Btn("Cancel·la la reserva", { Ui.openCancel(b.key) }, look = Look.DangerSoft)
+        if (b.kind == "paid" || b.kind == "manual") Btn("Cancel·la la reserva", { Ui.openCancel(b.key) }, look = Look.DangerSoft)
     }
 }
 

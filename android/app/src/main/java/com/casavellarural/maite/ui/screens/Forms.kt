@@ -219,6 +219,8 @@ fun CancelBooking() {
     val paid = b.kind == "paid"
     val pol = b.policy ?: Maite.settings?.cancel
     val before = nightsBetween(TODAY, b.first)
+    // A stay already over that never happened (a no-show): cancelling it only takes it out of the figures
+    val gone = b.until <= TODAY
     val due = if (paid && pol != null && b.amount != null) refundDue(pol, b.amount, before) else null
     var refund by remember { mutableStateOf(due?.let { plain(it / 100.0) } ?: "") }
     var err by remember { mutableStateOf("") }; var busy by remember { mutableStateOf(false) }
@@ -238,9 +240,9 @@ fun CancelBooking() {
             }
         }, look = Look.Danger, busy = busy, small = false)
     }) {
-        Text("${b.name.ifEmpty { b.title }}, ${Maite.stayName(b.stay)}. Les nits del ${range(b.first, b.until)} quedaran lliures.", style = Type.sm)
+        Text("${b.name.ifEmpty { b.title }}, ${Maite.stayName(b.stay)}. ${if (gone) "Les nits del ${range(b.first, b.until)} queden com a cancel·lades i deixen de comptar als ingressos." else "Les nits del ${range(b.first, b.until)} quedaran lliures."}", style = Type.sm)
         if (paid && pol != null) Panel(Modifier.fillMaxWidth()) {
-            Text("${if (before <= 0) "Arriba avui o ja és aquí." else "Falten ${if (before == 1) "1 dia" else "$before dies"} per al check-in."} ${if (b.policy != null) "Política que va acceptar" else "Política actual"}: ${policyText(pol)}${due?.let { " Toca retornar ${euro(it)}." } ?: ""}", style = Type.sm, color = T.muted)
+            Text("${if (gone) "L'estada ja ha passat." else if (before <= 0) "Arriba avui o ja és aquí." else "Falten ${if (before == 1) "1 dia" else "$before dies"} per al check-in."} ${if (b.policy != null) "Política que va acceptar" else "Política actual"}: ${policyText(pol)}${due?.let { " Toca retornar ${euro(it)}." } ?: ""}", style = Type.sm, color = T.muted)
         }
         if (paid) Field("Retornar a la targeta (€)", refund, { refund = it }, type = KeyboardType.Decimal, help = "0 si no se li retorna res.")
         ErrorNote(err)

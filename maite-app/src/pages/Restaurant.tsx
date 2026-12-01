@@ -149,7 +149,8 @@ function Row({ t, onEdit, onCancel }: { t: Table; onEdit?: () => void; onCancel?
 }
 
 // A new table, or the one given (t) to change
-export function TableForm({ isOpen, t, date, tables, onClose, onSaved }: { isOpen: boolean; t?: Table | null; date: string; tables: Table[]; onClose: () => void; onSaved: (t: Table) => void }) {
+// onCancel: offered when changing a table, to cancel it instead (a table that never came)
+export function TableForm({ isOpen, t, date, tables, onClose, onSaved, onCancel }: { isOpen: boolean; t?: Table | null; date: string; tables: Table[]; onClose: () => void; onSaved: (t: Table) => void; onCancel?: (t: Table) => void }) {
   const R = useStore(s => s.settings)!.restaurant;
   const empty = { date, time: '', people: '2', name: '', phone: '', email: '', notes: '', source: 'phone' };
   const [f, setF] = useState(empty);
@@ -174,7 +175,7 @@ export function TableForm({ isOpen, t, date, tables, onClose, onSaved }: { isOpe
   };
   return (
     <Dialog isOpen={isOpen} onClose={onClose} title={t ? 'Canviar la taula' : 'Nova taula'}
-      footer={<><Button variant="ghost" onPress={onClose}>Cancel·la</Button><Button isPending={busy} onPress={submit}>{busy && <Spinner size="sm" color="current" />}Desa la taula</Button></>}>
+      footer={<>{t && onCancel && <Button variant="danger-soft" className="mr-auto" onPress={() => { onClose(); onCancel(t); }}>Cancel·la la taula</Button>}<Button variant="ghost" onPress={onClose}>{t && onCancel ? 'Tanca' : 'Cancel·la'}</Button><Button isPending={busy} onPress={submit}>{busy && <Spinner size="sm" color="current" />}Desa la taula</Button></>}>
       <div className="grid gap-4 sm:grid-cols-2">
         <Field label="Dia" type="date" value={f.date} onChange={set('date')} />
         <Field label="Hora" type="time" value={f.time} onChange={set('time')} help={isOpening ? `${taken} de ${R.seats} places ocupades` : "No és cap dia obert"} />
@@ -202,7 +203,7 @@ function CancelTable({ t, onClose, onSaved }: { t: Table | null; onClose: () => 
   return (
     <Dialog isOpen={!!t} onClose={onClose} size="sm" title="Cancel·lar la taula" subtitle={t ? `${t.name}, ${day(t.date)} a les ${t.time}${t.people ? `, ${persones(t.people)}` : ''}.` : ''}
       footer={<><Button variant="ghost" onPress={onClose}>No</Button><Button variant="danger" isPending={busy} onPress={submit}>{busy && <Spinner size="sm" color="current" />}Cancel·la la taula</Button></>}>
-      <p className="text-sm">Queda al calendari com a cancel·lada i les places tornen a quedar lliures. L'hoste no rep cap correu: avisa'l si cal.</p>
+      <p className="text-sm">{t && t.date < TODAY ? 'Queda al calendari com a cancel·lada i deixa de comptar al cobrat.' : "Queda al calendari com a cancel·lada i les places tornen a quedar lliures. L'hoste no rep cap correu: avisa'l si cal."}</p>
     </Dialog>
   );
 }
@@ -263,6 +264,7 @@ function Paid() {
 function PaidDay({ date, list, tables }: { date: string; list: Table[]; tables: Table[] }) {
   const [edit, setEdit] = useState<Record<string, string>>({});
   const [editing, setEditing] = useState<Table | null>(null);
+  const [cancel, setCancel] = useState<Table | null>(null);
   const [busy, setBusy] = useState('');
   useEffect(() => { setEdit({}); }, [date]);
   const shown = (t: Table) => t.paid == null ? '' : String(t.paid / 100).replace('.', ',');
@@ -303,7 +305,8 @@ function PaidDay({ date, list, tables }: { date: string; list: Table[]; tables: 
           })}
         </ul>
       ) : <p className="mt-2 text-sm text-muted">Cap taula aquest dia.</p>}
-      <TableForm isOpen={!!editing} t={editing} date={date} tables={tables} onClose={() => setEditing(null)} onSaved={putTable} />
+      <TableForm isOpen={!!editing} t={editing} date={date} tables={tables} onClose={() => setEditing(null)} onSaved={putTable} onCancel={setCancel} />
+      <CancelTable t={cancel} onClose={() => setCancel(null)} onSaved={putTable} />
     </section>
   );
 }

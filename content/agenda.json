@@ -1,23 +1,6 @@
 {
-  "updated": "2026-11-30",
+  "updated": "2026-12-03",
   "items": [
-    {
-      "from": "2026-11-27",
-      "to": "2026-12-01",
-      "place": "Sant Sadurní d'Anoia",
-      "minutes": 15,
-      "title": {
-        "ca": "Festa Major de Sant Sadurní",
-        "es": "Fiesta Mayor de Sant Sadurní",
-        "en": "Sant Sadurní town festival"
-      },
-      "text": {
-        "ca": "Cinc dies de festa: sardanes als jardins de Caves Codorniu el dissabte a les 12 h, la cercavila de Festa Major el diumenge a les 11 h, la Mostra del Llibre Penedesenc el diumenge de 10 a 14 h i castell de focs a la plaça de l'Ajuntament.",
-        "es": "Cinco días de fiesta: sardanas en los jardines de Caves Codorniu el sábado a las 12 h, el pasacalles de Fiesta Mayor el domingo a las 11 h, la Mostra del Llibre Penedesenc el domingo de 10 a 14 h y castillo de fuegos en la plaza del Ayuntamiento.",
-        "en": "Five days of festivities: sardanes in the Caves Codorniu gardens on Saturday at noon, the festival parade on Sunday at 11 am, the Penedès book fair on Sunday from 10 am to 2 pm, and fireworks in the town hall square."
-      },
-      "url": "https://santsadurni.cat/document.php?id=23990"
-    },
     {
       "from": "2026-12-03",
       "to": "2027-01-05",

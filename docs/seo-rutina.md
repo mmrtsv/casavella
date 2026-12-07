@@ -34,7 +34,7 @@ Sigue el patrón que usan las agencias que trabajan con Claude: Claude reúne da
    - Formato que citan los asistentes: la respuesta en la primera frase (`description`), datos concretos (fechas, distancias, precios), cada dato con su fuente en `sources`, entre 250 y 450 palabras por idioma, en catalán, castellano e inglés. Título en minúsculas salvo nombres propios, sin exclamaciones ni frases de folleto. Enlaza a la casa solo donde aporte (el restaurante, un evento). Una imagen de `img/` que tenga que ver.
    - Nunca páginas en serie del tipo «casa rural en [pueblo]»: cada guía responde una pregunta distinta.
    - Temas pendientes, de más a menos útil (quita el que escribas y añade los que salgan de las búsquedas):
-     - El castell de la Ventosa y paseos desde el Bedorc (Anoia Turisme lo documenta: castell-del-bedorc; falta una fuente oficial de rutas a pie).
+     - El castell de la Ventosa a pie desde el Bedorc (falta una fuente oficial de la ruta; la guía de caminatas del 7 de diciembre de 2026 usa las rutas 6 y 7 del Consell Comarcal de l'Anoia).
      - El castell de Claramunt (cerrado «hasta nuevo aviso» por el incendio de julio de 2026, según patrimoni.gencat.cat: esperar a que reabra).
      - Vilafranca del Penedès: el Vinseum y el mercado.
      - La vendimia 2027 en el Penedès (cuando haya fechas).

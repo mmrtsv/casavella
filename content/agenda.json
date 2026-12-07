@@ -35,6 +35,56 @@
       "url": "https://www.igualada.cat/ca/noticies/igualada-viura-un-nadal-amb-mes-carrers-il-luminats-suport-al-comerc-local-i-un-espectacle-interactiu-d2019encesa-de-llums-des-de-la-placa-de-l2019ajuntament"
     },
     {
+      "from": "2026-12-04",
+      "place": "Vilafranca del Penedès",
+      "title": {
+        "ca": "Fira de Santa Llúcia de Vilafranca",
+        "es": "Feria de Santa Llúcia de Vilafranca",
+        "en": "Santa Llúcia Christmas fair in Vilafranca"
+      },
+      "text": {
+        "ca": "Parades de Nadal a la Rambla de Sant Francesc, cada dia fins al 20 de desembre. Entrada lliure.",
+        "es": "Paradas de Navidad en la Rambla de Sant Francesc, cada día hasta el 20 de diciembre. Entrada libre.",
+        "en": "Christmas stalls on the Rambla de Sant Francesc, every day until 20 December. Free entry."
+      },
+      "url": "https://surtdecasa.cat/penedes/agenda/2026/fira-de-santa-llucia-de-vilafranca-del-penedes/272422",
+      "to": "2026-12-20",
+      "minutes": 25
+    },
+    {
+      "from": "2026-12-05",
+      "place": "Vilafranca del Penedès",
+      "title": {
+        "ca": "Exposició de pessebres de Vilafranca",
+        "es": "Exposición de belenes de Vilafranca",
+        "en": "Nativity scene exhibition in Vilafranca"
+      },
+      "text": {
+        "ca": "Els pessebres de l'Associació de Pessebristes de Vilafranca a la Capella dels Dolors. Entrada lliure.",
+        "es": "Los belenes de la Associació de Pessebristes de Vilafranca en la Capella dels Dolors. Entrada libre.",
+        "en": "Nativity scenes by Vilafranca's nativity makers' association in the Capella dels Dolors. Free entry."
+      },
+      "url": "https://surtdecasa.cat/penedes/agenda/2026/exposicio-de-pessebres-vilafranca/272439",
+      "to": "2027-01-10",
+      "minutes": 25
+    },
+    {
+      "from": "2026-12-08",
+      "place": "Montserrat",
+      "title": {
+        "ca": "Concert Coral 100 Veus a Montserrat",
+        "es": "Concierto Coral 100 Veus en Montserrat",
+        "en": "Coral 100 Veus concert at Montserrat"
+      },
+      "text": {
+        "ca": "Concert coral dins del Mil·lenari de Montserrat, de 16 a 17 h.",
+        "es": "Concierto coral dentro del Mil·lenari de Montserrat, de 16 a 17 h.",
+        "en": "A choral concert for Montserrat's millennium, 4 to 5 pm."
+      },
+      "url": "https://abadiamontserrat.cat/agenda?veure=1270-2026-12-8",
+      "minutes": 45
+    },
+    {
       "from": "2026-12-12",
       "place": "Sant Sadurní d'Anoia",
       "minutes": 15,
@@ -129,6 +179,39 @@
       "url": "https://santsadurni.cat/document.php?id=24105"
     },
     {
+      "from": "2026-12-12",
+      "place": "El Bruc",
+      "title": {
+        "ca": "Fira de Nadal del Bruc",
+        "es": "Feria de Navidad de El Bruc",
+        "en": "El Bruc Christmas fair"
+      },
+      "text": {
+        "ca": "Productors locals, artesans, tallers i música a la plaça del Pati de Can Casas, als peus de Montserrat. Entrada lliure.",
+        "es": "Productores locales, artesanos, talleres y música en la plaza del Pati de Can Casas, a los pies de Montserrat. Entrada libre.",
+        "en": "Local producers, craftspeople, workshops and music in the Pati de Can Casas square, at the foot of Montserrat. Free entry."
+      },
+      "url": "https://surtdecasa.cat/centre/agenda/2026/fira-de-nadal-del-bruc/272415",
+      "to": "2026-12-13",
+      "minutes": 25
+    },
+    {
+      "from": "2026-12-12",
+      "place": "Esparreguera",
+      "title": {
+        "ca": "Fira de Santa Llúcia d'Esparreguera",
+        "es": "Feria de Santa Llúcia de Esparreguera",
+        "en": "Santa Llúcia fair in Esparreguera"
+      },
+      "text": {
+        "ca": "Parades de Nadal i tallers artesans a la plaça Santa Anna i els carrers Hospital i Sant Miquel; diumenge, de 10 a 14 h. Entrada lliure.",
+        "es": "Paradas de Navidad y talleres artesanos en la plaza Santa Anna y las calles Hospital y Sant Miquel; el domingo, de 10 a 14 h. Entrada libre.",
+        "en": "Christmas stalls and craft workshops in Plaça Santa Anna and the streets around it; on Sunday, 10 am to 2 pm. Free entry."
+      },
+      "url": "https://surtdecasa.cat/centre/agenda/2026/fira-de-santa-llucia-desparreguera/272546",
+      "to": "2026-12-13"
+    },
+    {
       "from": "2026-12-13",
       "place": "Gelida",
       "title": {
@@ -190,6 +273,22 @@
         "en": "A guided walk with actors through Vilafranca's Modernisme, 10.30 am to 1 pm from the tourist office, inside Casa Miró and Casa Freixedas, with a glass of wine at the end. Booking needed."
       },
       "url": "https://www.penedesturisme.cat/ca/activitat/ruta-modernista-teatralitzada"
+    },
+    {
+      "from": "2026-12-13",
+      "place": "Vilafranca del Penedès",
+      "title": {
+        "ca": "Concert de Clara Peya",
+        "es": "Concierto de Clara Peya",
+        "en": "Clara Peya in concert"
+      },
+      "text": {
+        "ca": "La pianista i compositora presenta el seu nou treball a l'Auditori Maria Rosa Juncosa, a les 19 h. De 24 a 26 €.",
+        "es": "La pianista y compositora presenta su nuevo trabajo en el Auditori Maria Rosa Juncosa, a las 19 h. De 24 a 26 €.",
+        "en": "The pianist and composer presents her new work at the Auditori Maria Rosa Juncosa, at 7 pm. €24 to €26."
+      },
+      "url": "https://surtdecasa.cat/penedes/agenda/2026/concert-de-clara-peya/271812",
+      "minutes": 25
     },
     {
       "from": "2026-12-18",
@@ -338,6 +437,22 @@
       "url": "https://santsadurni.cat/document.php?id=24118"
     },
     {
+      "from": "2027-01-02",
+      "place": "Gelida",
+      "title": {
+        "ca": "Els Pastorets de Gelida",
+        "es": "Els Pastorets de Gelida",
+        "en": "Els Pastorets in Gelida"
+      },
+      "text": {
+        "ca": "El teatre de Nadal de Gelida: dissabte 2 a les 19.30 h i diumenge 3 a les 18 h.",
+        "es": "El teatro de Navidad de Gelida: sábado 2 a las 19.30 h y domingo 3 a las 18 h.",
+        "en": "Gelida's Christmas play: Saturday 2 at 7.30 pm and Sunday 3 at 6 pm."
+      },
+      "url": "https://surtdecasa.cat/penedes/agenda/2026/nadal-gelida/272451",
+      "to": "2027-01-03"
+    },
+    {
       "from": "2027-01-03",
       "place": "Igualada",
       "title": {
@@ -366,6 +481,21 @@
         "en": "The Three Kings arrive at the Pont del Diable, the mayor welcomes them in Plaça de la Vila and the parade sets off at 7.15 pm; at 9 pm they collect children's letters on the Rambla de les Bòbiles."
       },
       "url": "https://www.martorell.cat/pag841/pl302/la-magia-del-nadal/id932/encesa-de-llums.htm"
+    },
+    {
+      "from": "2027-01-05",
+      "place": "Gelida",
+      "title": {
+        "ca": "Cavalcada de Reis de Gelida",
+        "es": "Cabalgata de Reyes de Gelida",
+        "en": "Three Kings parade in Gelida"
+      },
+      "text": {
+        "ca": "Arribada i cavalcada dels Reis d'Orient, a les 18 h.",
+        "es": "Llegada y cabalgata de los Reyes Magos, a las 18 h.",
+        "en": "The Three Kings arrive and parade through Gelida, at 6 pm."
+      },
+      "url": "https://surtdecasa.cat/penedes/agenda/2026/nadal-gelida/272451"
     }
   ]
 }

@@ -81,14 +81,26 @@ footer .langs { display: flex; gap: 16px; }
 
 <img class="cover" src="/img/restaurant-llar.jpg" alt="La llar de foc de pedra de la sala" width="1200" height="800" loading="lazy"><img class="cover" src="/img/restaurant-plat.jpg" alt="Peix blau amb olives, cogombrets i oli d&#x27;herbes" width="1200" height="800" loading="lazy">
 <h2>Pròxims dies oberts</h2>
-<p>Ara mateix no hi ha cap dia anunciat: els publiquem a la web i a Instagram.</p>
+<ul id="days"><li data-at="2026-12-11T21:00">Divendres 11 de desembre, a les 21 h</li><li data-at="2026-12-12T14:00">Dissabte 12 de desembre, a les 14 h</li></ul><p id="noDays" hidden>Ara mateix no hi ha cap dia anunciat: els publiquem a la web i a Instagram.</p>
 <aside class="stay-cta"><h2>Reservar</h2><p>Taula per als dies oberts o un esdeveniment per a grups de 8 a 16.</p><div class="cta-btns"><a class="btn solid" href="/#taula">Reservar taula</a><a class="btn" href="/#esdeveniment">Organitzar un esdeveniment</a></div></aside>
 <script>
 (() => {
-  const list = document.getElementById('days'); if (!list) return;
-  const now = new Date();
-  list.querySelectorAll('[data-at]').forEach(li => { if (new Date(li.dataset.at) < now) li.remove(); });
-  if (!list.children.length) { list.hidden = true; document.getElementById('noDays').hidden = false; }
+  const list = document.getElementById('days'), none = document.getElementById('noDays'); if (!list || !none) return;
+  const c = {"w": ["dilluns", "dimarts", "dimecres", "dijous", "divendres", "dissabte", "diumenge"], "m": ["de gener", "de febrer", "de març", "d'abril", "de maig", "de juny", "de juliol", "d'agost", "de setembre", "d'octubre", "de novembre", "de desembre"], "at": "a les {h} h", "en": false};
+  const hour = t => { const [h, m] = t.split(':'); return c.en ? t : (m === '00' ? String(+h) : `${+h}.${m}`); };
+  const text = iso => {
+    const [y, mo, d] = iso.slice(0, 10).split('-').map(Number);
+    let wd = c.w[(new Date(y, mo - 1, d).getDay() + 6) % 7];
+    if (!c.en) wd = wd[0].toUpperCase() + wd.slice(1);
+    return `${wd} ${d} ${c.m[mo - 1]}, ${c.at.replace('{h}', hour(iso.slice(11, 16)))}`;
+  };
+  const show = days => {
+    const now = new Date(), next = days.filter(d => new Date(d) >= now).sort().slice(0, 6);
+    list.replaceChildren(...next.map(d => { const li = document.createElement('li'); li.dataset.at = d; li.textContent = text(d); return li; }));
+    list.hidden = !next.length; none.hidden = !!next.length;
+  };
+  show([...list.querySelectorAll('[data-at]')].map(li => li.dataset.at));
+  fetch('/api/settings').then(r => r.ok ? r.json() : null).then(s => { if (s && s.restaurant && Array.isArray(s.restaurant.open)) show(s.restaurant.open); }).catch(() => {});
 })();
 </script>
 </main>

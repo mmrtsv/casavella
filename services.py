@@ -80,15 +80,30 @@ fetch('/api/settings').then(r => r.ok ? r.json() : null).then(s => {
 </script>'''
 
 
-# Days written at build time drop off the list once they have passed, until the next build
-DAYS_SCRIPT = '''<script>
+# The days are written at build time and the page refreshes them from /api/settings when it opens, so a day added in
+# Maite shows without a new build and a day that has passed drops off
+def days_script(lang):
+    cfg = json.dumps({'w': WEEKDAYS[lang], 'm': guides.MONTHS[lang], 'at': W[lang]['at'], 'en': lang == 'en'}, ensure_ascii=False)
+    return '''<script>
 (() => {
-  const list = document.getElementById('days'); if (!list) return;
-  const now = new Date();
-  list.querySelectorAll('[data-at]').forEach(li => { if (new Date(li.dataset.at) < now) li.remove(); });
-  if (!list.children.length) { list.hidden = true; document.getElementById('noDays').hidden = false; }
+  const list = document.getElementById('days'), none = document.getElementById('noDays'); if (!list || !none) return;
+  const c = %s;
+  const hour = t => { const [h, m] = t.split(':'); return c.en ? t : (m === '00' ? String(+h) : `${+h}.${m}`); };
+  const text = iso => {
+    const [y, mo, d] = iso.slice(0, 10).split('-').map(Number);
+    let wd = c.w[(new Date(y, mo - 1, d).getDay() + 6) %% 7];
+    if (!c.en) wd = wd[0].toUpperCase() + wd.slice(1);
+    return `${wd} ${d} ${c.m[mo - 1]}, ${c.at.replace('{h}', hour(iso.slice(11, 16)))}`;
+  };
+  const show = days => {
+    const now = new Date(), next = days.filter(d => new Date(d) >= now).sort().slice(0, 6);
+    list.replaceChildren(...next.map(d => { const li = document.createElement('li'); li.dataset.at = d; li.textContent = text(d); return li; }));
+    list.hidden = !next.length; none.hidden = !!next.length;
+  };
+  show([...list.querySelectorAll('[data-at]')].map(li => li.dataset.at));
+  fetch('/api/settings').then(r => r.ok ? r.json() : null).then(s => { if (s && s.restaurant && Array.isArray(s.restaurant.open)) show(s.restaurant.open); }).catch(() => {});
 })();
-</script>'''
+</script>''' % cfg
 
 
 def build(root, dist, site):
@@ -124,7 +139,7 @@ def build(root, dist, site):
                 now = datetime.datetime.now().isoformat()[:16]
                 days = [d for d in ((s.get('restaurant') or {}).get('open') or []) if d >= now]
                 lis = ''.join(f'<li data-at="{d}">{e(day_text(d, lang))}</li>' for d in days[:6])
-                extra = (f'<h2>{w["days"]}</h2>\n' + (f'<ul id="days">{lis}</ul><p id="noDays" hidden>{w["no_days"]}</p>' if lis else f'<p>{w["no_days"]}</p>'))
+                extra = (f'<h2>{w["days"]}</h2>\n<ul id="days"' + ('' if lis else ' hidden') + f'>{lis}</ul><p id="noDays"' + (' hidden' if lis else '') + f'>{w["no_days"]}</p>')
                 cta = (f'<a class="btn solid" href="{HOME[lang]}#taula">{w["table"]}</a>'
                        f'<a class="btn" href="{HOME[lang]}#esdeveniment">{w["event"]}</a>')
             photos = ''.join(f'<img class="cover" src="/img/{e(p["src"])}" alt="{e(p["alt"][lang])}" width="1200" height="800" loading="lazy">'
@@ -134,7 +149,7 @@ def build(root, dist, site):
                     f'<img class="cover" src="/img/{e(pg["image"])}" alt="{e(pg["image_alt"][lang])}" width="1200" height="800">\n'
                     f'{guides.body_html(pg["body"][lang])}\n' + '\n'.join(parts) + f'\n{photos}\n{extra}\n'
                     f'<aside class="stay-cta"><h2>{e(pg["cta"][lang])}</h2><p>{e(pg["cta_text"][lang])}</p><div class="cta-btns">{cta}</div></aside>\n'
-                    + (SCRIPT if pg.get('stays') else DAYS_SCRIPT if pg.get('restaurant') else ''))
+                    + (SCRIPT if pg.get('stays') else days_script(lang) if pg.get('restaurant') else ''))
             url = f'{site}{pg["path"][lang]}'
             graph = [{'@type': 'WebPage', '@id': f'{url}#page', 'url': url, 'name': pg['title'][lang], 'description': pg['description'][lang],
                       'inLanguage': lang, 'dateModified': pg['updated'], 'isPartOf': {'@id': f'{site}/#website'},

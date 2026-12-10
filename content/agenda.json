@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07",
+  "updated": "2026-12-10",
   "items": [
     {
       "from": "2026-12-03",
@@ -67,22 +67,6 @@
       "url": "https://surtdecasa.cat/penedes/agenda/2026/exposicio-de-pessebres-vilafranca/272439",
       "to": "2027-01-10",
       "minutes": 25
-    },
-    {
-      "from": "2026-12-08",
-      "place": "Montserrat",
-      "title": {
-        "ca": "Concert Coral 100 Veus a Montserrat",
-        "es": "Concierto Coral 100 Veus en Montserrat",
-        "en": "Coral 100 Veus concert at Montserrat"
-      },
-      "text": {
-        "ca": "Concert coral dins del Mil·lenari de Montserrat, de 16 a 17 h.",
-        "es": "Concierto coral dentro del Mil·lenari de Montserrat, de 16 a 17 h.",
-        "en": "A choral concert for Montserrat's millennium, 4 to 5 pm."
-      },
-      "url": "https://abadiamontserrat.cat/agenda?veure=1270-2026-12-8",
-      "minutes": 45
     },
     {
       "from": "2026-12-12",
@@ -385,7 +369,7 @@
         "es": "La Escolania de Montserrat canta en la Misa del Gallo de la basílica, a las 22.30 h.",
         "en": "The Montserrat boys' choir sings at Midnight Mass in the basilica, at 10.30 pm."
       },
-      "url": "https://abadiamontserrat.cat/agenda?veure=1769-2026-12-24"
+      "url": "https://abadiamontserrat.cat/agenda?veure=1699-2026-12-24"
     },
     {
       "from": "2026-12-25",

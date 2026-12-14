@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-10",
+  "updated": "2026-12-14",
   "items": [
     {
       "from": "2026-12-03",
@@ -70,52 +70,6 @@
     },
     {
       "from": "2026-12-12",
-      "place": "Sant Sadurní d'Anoia",
-      "minutes": 15,
-      "title": {
-        "ca": "Redescobrim el torró: tradició, innovació i cava",
-        "es": "Redescubrimos el turrón: tradición, innovación y cava",
-        "en": "Rediscovering torró: tradition, innovation and cava"
-      },
-      "text": {
-        "ca": "Tast de 90 minuts al Cava Centre, a les 12 h: plats dolços i salats de torró del cuiner Cintet amb diferents caves. 20 €, amb reserva.",
-        "es": "Cata de 90 minutos en el Cava Centre, a las 12 h: platos dulces y salados de turrón del cocinero Cintet con distintos cavas. 20 €, con reserva.",
-        "en": "A 90-minute tasting at the Cava Centre at noon: sweet and savoury torró dishes by local chef Cintet paired with different cavas. €20, booking required."
-      },
-      "url": "https://santsadurni.cat/document.php?id=23110"
-    },
-    {
-      "from": "2026-12-12",
-      "place": "Torrelavit",
-      "title": {
-        "ca": "Fira de Nadal de Torrelavit",
-        "es": "Feria de Navidad de Torrelavit",
-        "en": "Torrelavit Christmas fair"
-      },
-      "text": {
-        "ca": "Parades de regals, decoració de Nadal i comerç del poble al Parc dels Miradors, de 10 a 14 h.",
-        "es": "Puestos de regalos, decoración de Navidad y comercio del pueblo en el Parc dels Miradors, de 10 a 14 h.",
-        "en": "Stalls with gifts, Christmas decorations and local shops in the Parc dels Miradors, 10 am to 2 pm."
-      },
-      "url": "https://www.penedesturisme.cat/ca/activitat/fira-de-nadal-de-torrelavit"
-    },
-    {
-      "from": "2026-12-12",
-      "place": "Esparreguera",
-      "title": {
-        "ca": "Visita al Teatre de La Passió i al campanar",
-        "es": "Visita al Teatre de La Passió y al campanario",
-        "en": "Tour of the Passió theatre and bell tower"
-      },
-      "text": {
-        "ca": "Visita guiada de dues hores, a les 10 h: l'escenari i l'utillatge del Teatre de La Passió, el centre històric i el campanar, amb vistes a Montserrat. Gratuïta i amb places limitades.",
-        "es": "Visita guiada de dos horas, a las 10 h: el escenario y la tramoya del Teatre de La Passió, el centro histórico y el campanario, con vistas a Montserrat. Gratuita y con plazas limitadas.",
-        "en": "A two-hour guided tour at 10 am: the stage and stage machinery of the Passió theatre, the old town and the bell tower, with views of Montserrat. Free, with limited places."
-      },
-      "url": "https://www.esparreguera.cat/agenda/visita-a-l-interior-del-teatre-de-la-passio-i-al-campanar-d-esparreguera-12122026/"
-    },
-    {
-      "from": "2026-12-12",
       "to": "2026-12-19",
       "place": "Martorell",
       "title": {
@@ -129,150 +83,6 @@
         "en": "Local shops, crafts and Christmas produce from 10 am to 8 pm: on 12 December on the Rambla de les Bòbiles and on the 19th in Plaça de la Vila and Carrer de Francesc Santacana."
       },
       "url": "https://www.martorell.cat/nadal"
-    },
-    {
-      "from": "2026-12-12",
-      "place": "Vilafranca del Penedès",
-      "minutes": 25,
-      "title": {
-        "ca": "1a Festa de la Tòfona al Penedès",
-        "es": "1.ª Fiesta de la Trufa en el Penedès",
-        "en": "First Penedès Truffle Festival"
-      },
-      "text": {
-        "ca": "Mercat de tòfona negra a la plaça Jaume I, de 9.30 a 14.30 h, amb venda directa dels productors, tastos de vi i cava i un taller de maridatge (10 €).",
-        "es": "Mercado de trufa negra en la plaza Jaume I, de 9.30 a 14.30 h, con venta directa de los productores, catas de vino y cava y un taller de maridaje (10 €).",
-        "en": "Black truffle market in Plaça Jaume I, 9.30 am to 2.30 pm, with growers selling direct, wine and cava tastings and a pairing workshop (€10)."
-      },
-      "url": "https://www.penedesturisme.cat/ca/activitat/1a-festa-de-la-tofona-al-penedes"
-    },
-    {
-      "from": "2026-12-12",
-      "place": "Sant Sadurní d'Anoia",
-      "minutes": 15,
-      "title": {
-        "ca": "Escumosos i pernil ibèric amb Xavi Roig",
-        "es": "Espumosos y jamón ibérico con Xavi Roig",
-        "en": "Sparkling wines and Iberian ham with Xavi Roig"
-      },
-      "text": {
-        "ca": "Tast d'escumosos amb pernil ibèric a Cal Feru, de 18 a 20 h, organitzat per Territori Efervescent. 52 €.",
-        "es": "Cata de espumosos con jamón ibérico en Cal Feru, de 18 a 20 h, organizada por Territori Efervescent. 52 €.",
-        "en": "A tasting of sparkling wines with Iberian ham at Cal Feru, 6 to 8 pm, run by Territori Efervescent. €52."
-      },
-      "url": "https://santsadurni.cat/document.php?id=24105"
-    },
-    {
-      "from": "2026-12-12",
-      "place": "El Bruc",
-      "title": {
-        "ca": "Fira de Nadal del Bruc",
-        "es": "Feria de Navidad de El Bruc",
-        "en": "El Bruc Christmas fair"
-      },
-      "text": {
-        "ca": "Productors locals, artesans, tallers i música a la plaça del Pati de Can Casas, als peus de Montserrat. Entrada lliure.",
-        "es": "Productores locales, artesanos, talleres y música en la plaza del Pati de Can Casas, a los pies de Montserrat. Entrada libre.",
-        "en": "Local producers, craftspeople, workshops and music in the Pati de Can Casas square, at the foot of Montserrat. Free entry."
-      },
-      "url": "https://surtdecasa.cat/centre/agenda/2026/fira-de-nadal-del-bruc/272415",
-      "to": "2026-12-13",
-      "minutes": 25
-    },
-    {
-      "from": "2026-12-12",
-      "place": "Esparreguera",
-      "title": {
-        "ca": "Fira de Santa Llúcia d'Esparreguera",
-        "es": "Feria de Santa Llúcia de Esparreguera",
-        "en": "Santa Llúcia fair in Esparreguera"
-      },
-      "text": {
-        "ca": "Parades de Nadal i tallers artesans a la plaça Santa Anna i els carrers Hospital i Sant Miquel; diumenge, de 10 a 14 h. Entrada lliure.",
-        "es": "Paradas de Navidad y talleres artesanos en la plaza Santa Anna y las calles Hospital y Sant Miquel; el domingo, de 10 a 14 h. Entrada libre.",
-        "en": "Christmas stalls and craft workshops in Plaça Santa Anna and the streets around it; on Sunday, 10 am to 2 pm. Free entry."
-      },
-      "url": "https://surtdecasa.cat/centre/agenda/2026/fira-de-santa-llucia-desparreguera/272546",
-      "to": "2026-12-13"
-    },
-    {
-      "from": "2026-12-13",
-      "place": "Gelida",
-      "title": {
-        "ca": "Fira de Santa Llúcia de Gelida",
-        "es": "Feria de Santa Llúcia de Gelida",
-        "en": "Santa Llúcia fair, Gelida"
-      },
-      "text": {
-        "ca": "Escudella popular a la plaça de l'Església (els focs s'encenen a les 5 h), fira d'artesans i entitats, sardanes i activitats tot el dia.",
-        "es": "Escudella popular en la plaza de l'Església (los fuegos se encienden a las 5 h), feria de artesanos y entidades, sardanas y actividades todo el día.",
-        "en": "A communal escudella stew in the church square (the fires are lit at 5 am), a crafts and local groups fair, sardanes and activities all day."
-      },
-      "url": "https://www.penedesturisme.cat/ca/activitat/fira-de-santa-llucia-de-gelida"
-    },
-    {
-      "from": "2026-12-13",
-      "place": "Capellades",
-      "minutes": 20,
-      "title": {
-        "ca": "El Trencanous a La Lliga",
-        "es": "El Cascanueces en La Lliga",
-        "en": "The Nutcracker at La Lliga"
-      },
-      "text": {
-        "ca": "La Companyia Centre de Dansa de Catalunya balla El Trencanous al Teatre La Lliga a les 18 h, i en acabar s'encén la il·luminació de Nadal. Entrades a 16 € (socis 12 €).",
-        "es": "La Companyia Centre de Dansa de Catalunya baila El Cascanueces en el Teatre La Lliga a las 18 h, y al terminar se enciende la iluminación navideña. Entradas a 16 € (socios 12 €).",
-        "en": "The Companyia Centre de Dansa de Catalunya dances The Nutcracker at the Teatre La Lliga at 6 pm, followed by the switching on of the Christmas lights. Tickets 16 € (members 12 €)."
-      },
-      "url": "https://www.societatlalliga.com/producte/el-trencanous/"
-    },
-    {
-      "from": "2026-12-13",
-      "place": "Sant Sadurní d'Anoia",
-      "minutes": 15,
-      "title": {
-        "ca": "Mercat de Nadal al Celler Kripta",
-        "es": "Mercado de Navidad en el Celler Kripta",
-        "en": "Christmas market at Celler Kripta"
-      },
-      "text": {
-        "ca": "Mercat de Nadal dins d'un celler de cava, de 11 a 15 h. Entrada lliure.",
-        "es": "Mercado de Navidad dentro de una bodega de cava, de 11 a 15 h. Entrada libre.",
-        "en": "A Christmas market inside a cava cellar, 11 am to 3 pm. Free entry."
-      },
-      "url": "https://santsadurni.cat/document.php?id=24141"
-    },
-    {
-      "from": "2026-12-13",
-      "place": "Vilafranca del Penedès",
-      "minutes": 25,
-      "title": {
-        "ca": "Ruta modernista teatralitzada",
-        "es": "Ruta modernista teatralizada",
-        "en": "Modernisme walk with actors"
-      },
-      "text": {
-        "ca": "Ruta guiada i teatralitzada pel modernisme de Vilafranca, de 10.30 a 13 h des de l'Oficina de Turisme, amb l'interior de la Casa Miró i la Casa Freixedas i una copa de vi al final. Cal reservar.",
-        "es": "Ruta guiada y teatralizada por el modernismo de Vilafranca, de 10.30 a 13 h desde la Oficina de Turismo, con el interior de la Casa Miró y la Casa Freixedas y una copa de vino al final. Hay que reservar.",
-        "en": "A guided walk with actors through Vilafranca's Modernisme, 10.30 am to 1 pm from the tourist office, inside Casa Miró and Casa Freixedas, with a glass of wine at the end. Booking needed."
-      },
-      "url": "https://www.penedesturisme.cat/ca/activitat/ruta-modernista-teatralitzada"
-    },
-    {
-      "from": "2026-12-13",
-      "place": "Vilafranca del Penedès",
-      "title": {
-        "ca": "Concert de Clara Peya",
-        "es": "Concierto de Clara Peya",
-        "en": "Clara Peya in concert"
-      },
-      "text": {
-        "ca": "La pianista i compositora presenta el seu nou treball a l'Auditori Maria Rosa Juncosa, a les 19 h. De 24 a 26 €.",
-        "es": "La pianista y compositora presenta su nuevo trabajo en el Auditori Maria Rosa Juncosa, a las 19 h. De 24 a 26 €.",
-        "en": "The pianist and composer presents her new work at the Auditori Maria Rosa Juncosa, at 7 pm. €24 to €26."
-      },
-      "url": "https://surtdecasa.cat/penedes/agenda/2026/concert-de-clara-peya/271812",
-      "minutes": 25
     },
     {
       "from": "2026-12-18",
@@ -337,7 +147,7 @@
         "es": "La Escolania de Montserrat ofrece un concierto en el monasterio de 16 a 17 h.",
         "en": "The Montserrat boys' choir gives a concert at the monastery from 4 to 5 pm."
       },
-      "url": "https://abadiamontserrat.cat/agenda?veure=1927-2026-12-20"
+      "url": "https://abadiamontserrat.cat/agenda"
     },
     {
       "from": "2026-12-20",
@@ -369,7 +179,7 @@
         "es": "La Escolania de Montserrat canta en la Misa del Gallo de la basílica, a las 22.30 h.",
         "en": "The Montserrat boys' choir sings at Midnight Mass in the basilica, at 10.30 pm."
       },
-      "url": "https://abadiamontserrat.cat/agenda?veure=1699-2026-12-24"
+      "url": "https://abadiamontserrat.cat/agenda"
     },
     {
       "from": "2026-12-25",

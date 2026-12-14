@@ -118,6 +118,38 @@
       "url": "https://www.penedesturisme.cat/ca/activitat/fira-del-gall"
     },
     {
+      "from": "2026-12-19",
+      "place": "Sant Sadurní d'Anoia",
+      "title": {
+        "ca": "Cercavila i concert de l'Escola de Música",
+        "es": "Pasacalles y concierto de la Escola de Música",
+        "en": "Music school parade and concert"
+      },
+      "text": {
+        "ca": "Cercavila i concert de l'Escola de Música pel carrer Raval i la plaça de l'Ajuntament, a les 11 h. Gratuït.",
+        "es": "Pasacalles y concierto de la Escola de Música por la calle Raval y la plaza del Ayuntamiento, a las 11 h. Gratis.",
+        "en": "The music school parades and plays along Carrer Raval and the town hall square, at 11 am. Free."
+      },
+      "url": "https://santsadurni.cat/document.php?id=24055",
+      "minutes": 15
+    },
+    {
+      "from": "2026-12-19",
+      "place": "Vilafranca del Penedès",
+      "title": {
+        "ca": "Concert de Pau Codina amb la Camerata",
+        "es": "Concierto de Pau Codina con la Camerata",
+        "en": "Pau Codina with the Camerata"
+      },
+      "text": {
+        "ca": "El violoncel·lista Pau Codina i la Camerata, en un concert dedicat a Pau Casals a l'Auditori Maria Rosa Juncosa, a les 19 h. De 22 a 24 €.",
+        "es": "El violonchelista Pau Codina y la Camerata, en un concierto dedicado a Pau Casals en el Auditori Maria Rosa Juncosa, a las 19 h. De 22 a 24 €.",
+        "en": "Cellist Pau Codina and the Camerata in a concert dedicated to Pau Casals at the Auditori Maria Rosa Juncosa, at 7 pm. €22 to €24."
+      },
+      "url": "https://surtdecasa.cat/penedes/agenda/2026/concert-de-pau-codina-amb-la-camerata/271814",
+      "minutes": 25
+    },
+    {
       "from": "2026-12-20",
       "to": "2027-01-10",
       "place": "Igualada",
@@ -164,6 +196,22 @@
         "en": "The 49th edition, staged outdoors on 20, 25, 26 and 27 December and 1, 2 and 3 January, with sessions at 6, 6.45 and 7.30 pm. 10 €."
       },
       "url": "https://www.penedesturisme.cat/ca/activitat/pessebre-vivent-parlat-de-les-gunyoles"
+    },
+    {
+      "from": "2026-12-23",
+      "place": "Vilafranca del Penedès",
+      "title": {
+        "ca": "Concert de Los Sírex",
+        "es": "Concierto de Los Sírex",
+        "en": "Los Sírex in concert"
+      },
+      "text": {
+        "ca": "Los Sírex a l'Auditori Maria Rosa Juncosa, a les 18 h. De 24 a 26 €.",
+        "es": "Los Sírex en el Auditori Maria Rosa Juncosa, a las 18 h. De 24 a 26 €.",
+        "en": "Los Sírex at the Auditori Maria Rosa Juncosa, at 6 pm. €24 to €26."
+      },
+      "url": "https://surtdecasa.cat/penedes/agenda/2026/concert-de-los-sirex/271815",
+      "minutes": 25
     },
     {
       "from": "2026-12-24",
@@ -213,6 +261,22 @@
         "en": "The town choir's Christmas concert in the parish church, at 8 pm. €15."
       },
       "url": "https://santsadurni.cat/document.php?id=24142"
+    },
+    {
+      "from": "2026-12-27",
+      "place": "El Bruc",
+      "title": {
+        "ca": "Concert familiar «El cuc quàntic»",
+        "es": "Concierto familiar «El cuc quàntic»",
+        "en": "Family concert: El cuc quàntic"
+      },
+      "text": {
+        "ca": "Concert per a famílies de Reggae per Xics al Casal familiar del Bruc, a les 12 h, dins del Festival MusicalBruc.",
+        "es": "Concierto para familias de Reggae per Xics en el Casal familiar de El Bruc, a las 12 h, dentro del Festival MusicalBruc.",
+        "en": "A family concert by Reggae per Xics at El Bruc's Casal familiar, at noon, part of the MusicalBruc festival."
+      },
+      "url": "https://surtdecasa.cat/centre/agenda/2026/concert-familiar-el-cuc-quantic/272759",
+      "minutes": 25
     },
     {
       "from": "2026-12-31",

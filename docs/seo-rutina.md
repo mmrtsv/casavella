@@ -37,6 +37,8 @@ Sigue el patrón que usan las agencias que trabajan con Claude: Claude reúne da
      - El castell de la Ventosa a pie desde el Bedorc (falta una fuente oficial de la ruta; la guía de caminatas del 7 de diciembre de 2026 usa las rutas 6 y 7 del Consell Comarcal de l'Anoia).
      - El castell de Claramunt (cerrado «hasta nuevo aviso» por el incendio de julio de 2026, según patrimoni.gencat.cat: esperar a que reabra).
      - Vilafranca del Penedès: el Vinseum y el mercado.
+     - Piera: el castillo y el casco antiguo (las webs de visitas daban error el 14 de diciembre de 2026; mirar otra vez).
+     - Cellers que se pueden visitar cerca de Piera y Masquefa (precios y horarios de cada uno, en su web).
      - La vendimia 2027 en el Penedès (cuando haya fechas).
      - Setmana Santa 2027 en Montserrat (cuando la abadía publique horarios).
      - Las cabalgatas de Reyes del 5 de enero en Piera, Sant Sadurní, Igualada y Vilafranca (cuando los ayuntamientos publiquen recorrido y hora).

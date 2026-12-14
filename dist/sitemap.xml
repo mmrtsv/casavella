@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://casavellarural.com/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ca" href="https://casavellarural.com/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://casavellarural.com/es/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://casavellarural.com/en/"/>
@@ -10,7 +10,7 @@
   </url>
   <url>
     <loc>https://casavellarural.com/es/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ca" href="https://casavellarural.com/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://casavellarural.com/es/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://casavellarural.com/en/"/>
@@ -18,11 +18,35 @@
   </url>
   <url>
     <loc>https://casavellarural.com/en/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ca" href="https://casavellarural.com/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://casavellarural.com/es/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://casavellarural.com/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://casavellarural.com/"/>
+  </url>
+  <url>
+    <loc>https://casavellarural.com/guies/igualada-en-mig-dia-el-museu-de-la-pell-i-el-rec/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://casavellarural.com/guies/igualada-en-mig-dia-el-museu-de-la-pell-i-el-rec/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://casavellarural.com/es/guias/igualada-en-medio-dia-el-museu-de-la-pell-y-el-rec/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://casavellarural.com/en/guides/igualada-in-half-a-day-the-leather-museum-and-the-rec/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://casavellarural.com/guies/igualada-en-mig-dia-el-museu-de-la-pell-i-el-rec/"/>
+  </url>
+  <url>
+    <loc>https://casavellarural.com/es/guias/igualada-en-medio-dia-el-museu-de-la-pell-y-el-rec/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://casavellarural.com/guies/igualada-en-mig-dia-el-museu-de-la-pell-i-el-rec/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://casavellarural.com/es/guias/igualada-en-medio-dia-el-museu-de-la-pell-y-el-rec/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://casavellarural.com/en/guides/igualada-in-half-a-day-the-leather-museum-and-the-rec/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://casavellarural.com/guies/igualada-en-mig-dia-el-museu-de-la-pell-i-el-rec/"/>
+  </url>
+  <url>
+    <loc>https://casavellarural.com/en/guides/igualada-in-half-a-day-the-leather-museum-and-the-rec/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://casavellarural.com/guies/igualada-en-mig-dia-el-museu-de-la-pell-i-el-rec/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://casavellarural.com/es/guias/igualada-en-medio-dia-el-museu-de-la-pell-y-el-rec/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://casavellarural.com/en/guides/igualada-in-half-a-day-the-leather-museum-and-the-rec/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://casavellarural.com/guies/igualada-en-mig-dia-el-museu-de-la-pell-i-el-rec/"/>
   </url>
   <url>
     <loc>https://casavellarural.com/guies/caminades-des-del-bedorc-la-pineda-i-les-flandes/</loc>
@@ -266,7 +290,7 @@
   </url>
   <url>
     <loc>https://casavellarural.com/guies/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ca" href="https://casavellarural.com/guies/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://casavellarural.com/es/guias/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://casavellarural.com/en/guides/"/>
@@ -274,7 +298,7 @@
   </url>
   <url>
     <loc>https://casavellarural.com/es/guias/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ca" href="https://casavellarural.com/guies/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://casavellarural.com/es/guias/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://casavellarural.com/en/guides/"/>
@@ -282,7 +306,7 @@
   </url>
   <url>
     <loc>https://casavellarural.com/en/guides/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ca" href="https://casavellarural.com/guies/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://casavellarural.com/es/guias/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://casavellarural.com/en/guides/"/>

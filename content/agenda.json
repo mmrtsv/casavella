@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21",
+  "updated": "2026-12-24",
   "items": [
     {
       "from": "2026-12-03",
@@ -84,22 +84,6 @@
       "url": "https://surtdecasa.cat/centre/agenda/2026/els-pastorets-digualada/271473"
     },
     {
-      "from": "2026-12-23",
-      "place": "Vilafranca del Penedès",
-      "title": {
-        "ca": "Concert de Los Sírex",
-        "es": "Concierto de Los Sírex",
-        "en": "Los Sírex in concert"
-      },
-      "text": {
-        "ca": "Los Sírex a l'Auditori Maria Rosa Juncosa, a les 18 h. De 24 a 26 €.",
-        "es": "Los Sírex en el Auditori Maria Rosa Juncosa, a las 18 h. De 24 a 26 €.",
-        "en": "Los Sírex at the Auditori Maria Rosa Juncosa, at 6 pm. €24 to €26."
-      },
-      "url": "https://surtdecasa.cat/penedes/agenda/2026/concert-de-los-sirex/271815",
-      "minutes": 25
-    },
-    {
       "from": "2026-12-24",
       "place": "Montserrat",
       "minutes": 45,
@@ -163,6 +147,22 @@
       },
       "url": "https://surtdecasa.cat/centre/agenda/2026/concert-familiar-el-cuc-quantic/272759",
       "minutes": 25
+    },
+    {
+      "from": "2026-12-27",
+      "to": "2027-01-04",
+      "place": "Igualada",
+      "title": {
+        "ca": "Saló de la Infància d'Igualada",
+        "es": "Saló de la Infància de Igualada",
+        "en": "Igualada children's fair"
+      },
+      "text": {
+        "ca": "La 41a edició, a l'Escorxador, de 10.30 a 14 h i de 15.30 a 19 h; el 31 només al matí i l'1 de gener tancat. 4,20 € l'entrada de matí o de tarda.",
+        "es": "La 41.ª edición, en el Escorxador, de 10.30 a 14 h y de 15.30 a 19 h; el 31 solo por la mañana y el 1 de enero cerrado. 4,20 € la entrada de mañana o de tarde.",
+        "en": "The 41st edition, at the Escorxador, 10.30 am to 2 pm and 3.30 to 7 pm; mornings only on the 31st, closed on 1 January. €4.20 for a morning or afternoon ticket."
+      },
+      "url": "https://surtdecasa.cat/centre/agenda/2026/salo-de-la-infancia-digualada/273515"
     },
     {
       "from": "2026-12-28",

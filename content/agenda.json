@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24",
+  "updated": "2026-12-28",
   "items": [
     {
       "from": "2026-12-03",
@@ -36,22 +36,6 @@
       "minutes": 25
     },
     {
-      "from": "2026-12-18",
-      "to": "2026-12-27",
-      "place": "Gelida",
-      "title": {
-        "ca": "Mercat de Nadal de Gelida",
-        "es": "Mercado de Navidad de Gelida",
-        "en": "Gelida Christmas market"
-      },
-      "text": {
-        "ca": "Parades, música, tallers i espectacles a la plaça de la Vila, de 10 a 14 h i de 17 a 20 h; tancat la tarda del 24 i els dies 25 i 26. Accés gratuït.",
-        "es": "Puestos, música, talleres y espectáculos en la plaza de la Vila, de 10 a 14 h y de 17 a 20 h; cerrado la tarde del 24 y los días 25 y 26. Acceso gratuito.",
-        "en": "Stalls, music, workshops and shows in Plaça de la Vila, 10 am to 2 pm and 5 to 8 pm; closed on the afternoon of the 24th and on the 25th and 26th. Free entry."
-      },
-      "url": "https://www.penedesturisme.cat/ca/activitat/mercat-de-nadal"
-    },
-    {
       "from": "2026-12-20",
       "to": "2027-01-03",
       "place": "Les Gunyoles (Avinyonet del Penedès)",
@@ -84,38 +68,6 @@
       "url": "https://surtdecasa.cat/centre/agenda/2026/els-pastorets-digualada/271473"
     },
     {
-      "from": "2026-12-24",
-      "place": "Montserrat",
-      "minutes": 45,
-      "title": {
-        "ca": "Missa del Gall amb l'Escolania",
-        "es": "Misa del Gallo con la Escolania",
-        "en": "Midnight Mass with the Escolania"
-      },
-      "text": {
-        "ca": "L'Escolania de Montserrat canta a la Missa del Gall de la basílica, a les 22.30 h.",
-        "es": "La Escolania de Montserrat canta en la Misa del Gallo de la basílica, a las 22.30 h.",
-        "en": "The Montserrat boys' choir sings at Midnight Mass in the basilica, at 10.30 pm."
-      },
-      "url": "https://abadiamontserrat.cat/agenda"
-    },
-    {
-      "from": "2026-12-25",
-      "place": "Sant Sadurní d'Anoia",
-      "minutes": 15,
-      "title": {
-        "ca": "Concert de Nadal de la Coral Sant Sadurní",
-        "es": "Concierto de Navidad de la Coral Sant Sadurní",
-        "en": "Coral Sant Sadurní Christmas concert"
-      },
-      "text": {
-        "ca": "El concert de Nadal de la coral del poble a l'església parroquial, a les 20 h. 15 €.",
-        "es": "El concierto de Navidad del coro del pueblo en la iglesia parroquial, a las 20 h. 15 €.",
-        "en": "The town choir's Christmas concert in the parish church, at 8 pm. €15."
-      },
-      "url": "https://santsadurni.cat/document.php?id=24142"
-    },
-    {
       "from": "2026-12-25",
       "to": "2027-01-03",
       "place": "Capellades",
@@ -131,22 +83,6 @@
         "en": "Over 160 volunteers stage Els Pastorets (L'Estel de Natzaret) at the Teatre La Lliga: 25 December at 7 pm, and 27 December and 3 January at 6 pm. Tickets 8 to 14 €, on sale from 1 December."
       },
       "url": "https://www.societatlalliga.com/producte/els-pastorets-lestel-de-natzaret-nadal-2026/"
-    },
-    {
-      "from": "2026-12-27",
-      "place": "El Bruc",
-      "title": {
-        "ca": "Concert familiar «El cuc quàntic»",
-        "es": "Concierto familiar «El cuc quàntic»",
-        "en": "Family concert: El cuc quàntic"
-      },
-      "text": {
-        "ca": "Concert per a famílies de Reggae per Xics al Casal familiar del Bruc, a les 12 h, dins del Festival MusicalBruc.",
-        "es": "Concierto para familias de Reggae per Xics en el Casal familiar de El Bruc, a las 12 h, dentro del Festival MusicalBruc.",
-        "en": "A family concert by Reggae per Xics at El Bruc's Casal familiar, at noon, part of the MusicalBruc festival."
-      },
-      "url": "https://surtdecasa.cat/centre/agenda/2026/concert-familiar-el-cuc-quantic/272759",
-      "minutes": 25
     },
     {
       "from": "2026-12-27",
@@ -302,6 +238,23 @@
         "en": "The Foment Sardanista's 29th community calçotada, at the Sant Josep school, at noon. The sardana dancing is free."
       },
       "url": "https://santsadurni.cat/document.php?id=24180"
+    },
+    {
+      "from": "2027-01-29",
+      "to": "2027-01-30",
+      "place": "Sant Sadurní d'Anoia",
+      "minutes": 15,
+      "title": {
+        "ca": "Carnaval de Sant Sadurní",
+        "es": "Carnaval de Sant Sadurní",
+        "en": "Carnival in Sant Sadurní"
+      },
+      "text": {
+        "ca": "Divendres 29 a les 21 h, la rua de carrosses; dissabte 30 a les 12 h, la rua familiar.",
+        "es": "El viernes 29 a las 21 h, el desfile de carrozas; el sábado 30 a las 12 h, el desfile familiar.",
+        "en": "Friday 29 at 9 pm, the parade of floats; Saturday 30 at noon, the family parade."
+      },
+      "url": "https://santsadurni.cat/document.php?id=24203"
     }
   ]
 }

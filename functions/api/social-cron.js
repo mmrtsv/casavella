@@ -19,7 +19,7 @@ export async function onRequestPost({ request, env }) {
   // The review emails go out once a day; most calls return straight away
   const reviews = await sendReviewRequests(env).catch(e => ({ error: e.message }));
   const plan = await tick(env).catch(e => ({ error: e.message }));
-  const published = await runDue(env);
+  const published = await runDue(env).catch(e => ({ error: e.message }));
   // What didn't go out, and the Instagram keys that stopped working: an email and a push to the owner
   const alert = await watch(env).catch(e => ({ error: e.message }));
   // The weekly SEO routine's posts for the Google listing, on their day

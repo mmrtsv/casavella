@@ -5,6 +5,9 @@ import { settings, policyText } from '../lib/booking.js';
 import { content } from '../lib/stays.js';
 
 const SITE = 'https://casavellarural.com';
+// On the links that lead to a booking: an assistant that follows one is counted as such (the page keeps the utm_ for the
+// checkout and the purchase, lib/weekly.js groups the visits)
+const TAG = 'utm_source=llms.txt&utm_medium=assistant';
 const euros = n => `${n} €`;
 
 export function llms(S, C, today) {
@@ -14,7 +17,7 @@ export function llms(S, C, today) {
       ? `${euros(st.base)} per night Sunday to Thursday, ${euros(st.weekend)} on Friday and Saturday nights`
       : `${euros(st.base)} per night`;
     const kind = c.kind === 'Apartament' ? 'Apartment' : 'Room';
-    return `- ${kind} ${c.name}: up to ${c.max} guests. ${price}. As the site lists it, in Catalan: ${c.feats.map(f => f.text).join(', ')}. ${SITE}/en/#${k}`;
+    return `- ${kind} ${c.name}: up to ${c.max} guests. ${price}. As the site lists it, in Catalan: ${c.feats.map(f => f.text).join(', ')}. ${SITE}/en/?${TAG}#${k}`;
   };
   const discounts = S.discounts.slice().sort((a, b) => a.nights - b.nights).map(d => `${d.pct} % off from ${d.nights} nights`).join(', ');
   const open = S.restaurant.open.filter(a => a.slice(0, 10) >= today);
@@ -46,7 +49,7 @@ All units: air conditioning and heating, free fast wifi, free parking, private b
 - Stays of ${S.rules.minNights} to ${S.rules.maxNights} nights${S.rules.maxAdvance ? `, bookable up to ${S.rules.maxAdvance} days ahead` : ''}.
 - Longer stays pay less: ${discounts}.
 - Cancellation: ${policyText(S.cancel, 'en')}
-- Book with live availability and instant payment at ${SITE}/en/#reservar. Booking links can carry the dates: ${SITE}/en/?in=2026-11-13&out=2026-11-15&stay=montserrat&guests=2 (stay: montserrat, la-pineda, les-vinyes or figarot).
+- Book with live availability and instant payment at ${SITE}/en/?${TAG}#reservar. Booking links can carry the dates: ${SITE}/en/?in=2026-11-13&out=2026-11-15&stay=montserrat&guests=2&${TAG} (stay: montserrat, la-pineda, les-vinyes or figarot).
 
 ## Restaurant
 

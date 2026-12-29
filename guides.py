@@ -111,6 +111,8 @@ header.top .btn { color: #f3efe4; border-color: rgba(243, 239, 228, .7); padding
 .stay-cta h2 { margin: 0 !important; }
 .stay-cta p { margin: 0; color: var(--muted); }
 .cta-btns { display: flex; flex-wrap: wrap; gap: 12px; }
+.cta-links { display: flex; flex-wrap: wrap; gap: 6px 24px; }
+.stay-cta .cta-links { color: var(--ink); }
 .list { display: grid; margin-top: 32px; border-top: 1px solid var(--line); }
 .list article { padding-block: 24px; border-bottom: 1px solid var(--line); display: grid; gap: 8px; }
 .list h2 { font-size: 28px; margin: 0; }
@@ -179,6 +181,9 @@ def build(root, dist, site):
     if not guides:
         return entries, blocks
     publisher = {'@type': 'Organization', '@id': f'{site}/#lodging', 'name': 'La Casa Vella', 'url': f'{site}/'}
+    # Each guide ends with links to the apartments, rooms and restaurant pages (content/pages/, written by services.py)
+    folder = root / 'content' / 'pages'
+    service = [json.loads(p.read_text(encoding='utf-8')) for p in sorted(folder.glob('*.json'))] if folder.exists() else []
     for g in guides:
         alternates = {l: url(g, l) for l in LANGS}
         entries.append((alternates, g.get('updated') or g['published']))
@@ -187,13 +192,15 @@ def build(root, dist, site):
             m = g.get('minutes')
             sources = ''.join(f'<li><a href="{e(s["url"])}" target="_blank" rel="noopener">{e(s["name"])}</a></li>' for s in g['sources'])
             stay = w['stay_text'].format(m=m) if m else w['stay_text_plain']
+            more = ''.join(f'<a href="{e(pg["path"][lang])}">{e(pg["nav"][lang])}</a>' for pg in service)
+            more = f'<p class="cta-links">{more}</p>' if more else ''
             main = (f'<p class="label"><a href="{BASE[lang]}">{w["guides"]}</a></p>\n<h1>{e(g["title"][lang])}</h1>\n'
                     f'<p class="lede">{e(g["description"][lang])}</p>\n'
                     f'<p class="meta">{w["updated"]} {date_text(g.get("updated") or g["published"], lang)}</p>\n'
                     f'<img class="cover" src="/img/{e(g["image"])}" alt="" width="1200" height="800">\n'
                     f'{body_html(g["body"][lang])}\n'
                     f'<h2>{w["sources"]}</h2>\n<ul class="sources">{sources}</ul>\n'
-                    f'<aside class="stay-cta"><h2>{w["stay"]}</h2><p>{e(stay)}</p><a class="btn solid" href="{HOME[lang]}#reservar">{w["book"]}</a></aside>')
+                    f'<aside class="stay-cta"><h2>{w["stay"]}</h2><p>{e(stay)}</p>{more}<a class="btn solid" href="{HOME[lang]}#reservar">{w["book"]}</a></aside>')
             ld = {'@context': 'https://schema.org', '@graph': [
                 {'@type': 'Article', '@id': f'{site}{url(g, lang)}#article', 'headline': g['title'][lang], 'description': g['description'][lang],
                  'inLanguage': lang, 'datePublished': g['published'], 'dateModified': g.get('updated') or g['published'],

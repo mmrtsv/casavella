@@ -135,6 +135,22 @@ def url(g, lang):
     return BASE[lang] + g['slug'][lang] + '/'
 
 
+def meta_description(text, limit=160):
+    """The description as search results show it: whole sentences up to about 160 characters, where Google cuts. A first
+    sentence that is longer or too short to stand alone is cut at a word and ends in an ellipsis. The page keeps the full text."""
+    text = ' '.join(text.split())
+    if len(text) <= limit:
+        return text
+    out = ''
+    for s in re.split(r'(?<=[.?!])\s+', text):
+        if len(out) + len(s) + 1 > limit:
+            break
+        out = f'{out} {s}'.strip()
+    if len(out) >= 70:
+        return out
+    return text[:limit - 1].rsplit(' ', 1)[0].rstrip(',;:') + '…'
+
+
 def page(site, lang, title, description, canonical, alternates, ld, main, image=None):
     alt = ''.join(f'<link rel="alternate" hreflang="{l}" href="{site}{u}">\n' for l, u in alternates.items())
     alt += f'<link rel="alternate" hreflang="x-default" href="{site}{alternates["ca"]}">\n'
@@ -146,7 +162,7 @@ def page(site, lang, title, description, canonical, alternates, ld, main, image=
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{e(title)}</title>
-<meta name="description" content="{e(description)}">
+<meta name="description" content="{e(meta_description(description))}">
 <link rel="canonical" href="{site}{canonical}">
 {alt}<link rel="icon" type="image/png" href="/img/iso-dark.png">
 <meta property="og:type" content="article">

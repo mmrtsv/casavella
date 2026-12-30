@@ -1,0 +1,69 @@
+{
+ "date": "2026-12-28",
+ "engine": "WebSearch de la rutina",
+ "note": "Pasada a este formato desde la undécima ronda de docs/aeo.md, sin volver a buscar.",
+ "results": {
+  "P1": {
+   "level": 0,
+   "sources": "Escapada Rural, casasrurales.net, Airbnb, Femturisme"
+  },
+  "P2": {
+   "level": 0,
+   "sources": "Femturisme, Clubrural, Time Out, Hotels.com"
+  },
+  "P4": {
+   "level": 0,
+   "sources": "Hotels.com, Expedia, intothevineyard.com, Penedès Turisme"
+  },
+  "P5": {
+   "level": 0,
+   "sources": "Escapada Rural, casasrurales.net, Clubrural, Airbnb"
+  },
+  "P7": {
+   "level": 0,
+   "sources": "ofertitas.es, Civitatis, Musement"
+  },
+  "P8": {
+   "level": 0,
+   "sources": "Escapada Rural, Penedès Turisme, Barcelona Secreta, Barcelona Urbana"
+  },
+  "P9": {
+   "level": 0,
+   "sources": "venuu.com, Gastroranking, Femturisme, Cvent"
+  },
+  "P14": {
+   "level": 0,
+   "sources": "Sensación Rural, tuscasasrurales.com, Escapada Rural, Zonas Rurales"
+  },
+  "P15": {
+   "level": 0,
+   "sources": "blogs que recomiendan Monistrol de Montserrat"
+  },
+  "P16": {
+   "level": 0,
+   "sources": "Balneario Prats, Senia, Yumping, Barceló"
+  },
+  "P17": {
+   "level": 0,
+   "sources": "Som Rurals, intothevineyard.com, Barcelona Secreta, Penedès Turisme, Petits Grans Hotels"
+  },
+  "P18": {
+   "level": 0,
+   "sources": "Sensación Rural, Escapada Rural, Marie Claire, comiviajeros.com"
+  },
+  "P19": {
+   "level": 0,
+   "sources": "felicesvacaciones.es, Rumbo, Barcelona Urbana"
+  },
+  "P20": {
+   "level": 0,
+   "sources": ""
+  },
+  "P10": {
+   "level": 1,
+   "facts_ok": false,
+   "sources": "gites.fr, Agoda, Booking",
+   "note": "gites.fr 1.º con «Vallbona»; la ampliada da entrada a las 11 h y salida a las 12 o 13 h"
+  }
+ }
+}

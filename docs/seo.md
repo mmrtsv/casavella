@@ -137,7 +137,7 @@ Lo que más pesa, de más a menos, según el estudio anual de factores locales d
 
 | Qué | Dónde | Frecuencia |
 | --- | --- | --- |
-| Impresiones y clics por página e idioma; consultas | Search Console, Bing Webmaster Tools | Mensual |
+| Impresiones y clics por página e idioma; consultas | Search Console (la rutina lo lee cada lunes en `/api/search-console` y el resumen semanal por correo lleva una línea), Bing Webmaster Tools | Semanal |
 | Llamadas, rutas y clics a la web desde Maps | Google Business Profile → Rendimiento | Mensual |
 | Visitas que vienen de asistentes (chatgpt.com, perplexity.ai, gemini.google.com, claude.ai, copilot.microsoft.com) | GA4 → Adquisición → Fuente/medio (ChatGPT añade `utm_source=chatgpt.com`) | Mensual |
 | Visitas de los rastreadores de IA (GPTBot, ClaudeBot, PerplexityBot…) | Cloudflare → AI Crawl Control o Analytics | Mensual |

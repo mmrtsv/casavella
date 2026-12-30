@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28",
+  "updated": "2026-12-30",
   "items": [
     {
       "from": "2026-12-03",
@@ -222,6 +222,36 @@
         "en": "It sets off at 6 pm from the top of Carrer Barcelona; at 8 pm the Kings are at the town hall and at 9 pm at the church."
       },
       "url": "https://santsadurni.cat/document.php?id=24194"
+    },
+    {
+      "from": "2027-01-05",
+      "place": "Masquefa",
+      "title": {
+        "ca": "Cavalcada de Reis de Masquefa",
+        "es": "Cabalgata de Reyes de Masquefa",
+        "en": "Three Kings parade in Masquefa"
+      },
+      "text": {
+        "ca": "Surt a les 18 h de davant del CTC. A la Beguda Alta comença a les 17.45 h.",
+        "es": "Sale a las 18 h de delante del CTC. En La Beguda Alta empieza a las 17.45 h.",
+        "en": "It sets off at 6 pm from outside the CTC. In La Beguda Alta it starts at 5.45 pm."
+      },
+      "url": "https://masquefa.cat/noticies/masquefa-es-prepara-per-viure-un-nadal-ple-de-magia-cultura-tradicio-i-activitats-per-a-tothom/"
+    },
+    {
+      "from": "2027-01-05",
+      "place": "Els Hostalets de Pierola",
+      "title": {
+        "ca": "Cavalcada de Reis dels Hostalets de Pierola",
+        "es": "Cabalgata de Reyes de Els Hostalets de Pierola",
+        "en": "Three Kings parade in Els Hostalets de Pierola"
+      },
+      "text": {
+        "ca": "La cavalcada comença a les 18 h.",
+        "es": "La cabalgata empieza a las 18 h.",
+        "en": "The parade starts at 6 pm."
+      },
+      "url": "https://elshostaletsdepierola.cat/events/cavalcada-de-reis-5/"
     },
     {
       "from": "2027-01-17",

@@ -97,7 +97,7 @@ Cada ficha con los mismos datos de NAP y enlace a la web.
 | Registre de Turisme de Catalunya | Con el número de registro, la casa sale en los datos abiertos de la Generalitat y en catalunya.com. Revisar que nombre, dirección y teléfono coincidan. | Dueño |
 | Apple Business Connect | Reclamar la ficha de Apple Maps (Siri y el mapa del iPhone). | Dueño |
 | Bing Places | Importar desde Google Business Profile. | Agencia |
-| TripAdvisor | Reclamar o crear dos fichas: alojamiento y restaurante. Responder reseñas. | Dueño |
+| TripAdvisor | La [ficha del alojamiento](https://www.tripadvisor.co.za/Hotel_Review-g1236106-d34796309-Reviews-La_Casa_Vella-Piera_Catalonia.html) existe desde antes del 30 de diciembre de 2026, sin reclamar: reclamarla, corregir «Badorc», poner teléfono y web. Crear la del restaurante. Responder reseñas. | Dueño |
 | Ajuntament de Piera | Pedir que la incluyan en la guía de alojamientos y restaurantes del municipio. | Dueño |
 | Consell Comarcal de l'Anoia (Anoia Turisme) | Alta en el directorio de alojamientos rurales de la comarca. | Dueño |
 | Enoturisme Penedès (Ruta del Vi DO Penedès) | Ver si la casa puede adherirse como alojamiento; da enlaces y aparece en las guías de enoturismo. | Dueño |

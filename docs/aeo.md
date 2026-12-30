@@ -91,7 +91,7 @@ Una página puede subir en Google y no salir en ChatGPT, y al revés. Se miden a
 
 | Qué | Cómo | Cuándo |
 | --- | --- | --- |
-| Google | Search Console: impresiones, clics y posición de cada página de la tabla y de las consultas que se parecen a las preguntas | Cada semana en el informe, cuando haya datos |
+| Google | Search Console, leído por la rutina en `/api/search-console` (`lib/gsc.js`): impresiones, clics y posición de cada página de la tabla y de las consultas que se parecen a las preguntas | Cada semana en el informe |
 | Asistentes, aproximación | La rutina busca las preguntas con su buscador (no es Google ni ChatGPT, pero enseña qué fuentes usa una búsqueda con IA) | Cada semana |
 | Asistentes, real | Las mismas preguntas en ChatGPT con búsqueda, Gemini, Perplexity y Google (AI Overview), en una ventana sin sesión, como en `docs/seo.md` | Cada mes |
 | Lo que importa | Visitas que llegan de chatgpt.com, perplexity.ai, gemini.google.com, claude.ai y copilot.microsoft.com, y reservas de esas visitas (GA4 y PostHog) | Cada mes |

@@ -51,6 +51,7 @@ Sigue el patrón que usan las agencias que trabajan con Claude: Claude reúne da
    - `/api/reviews?lang=ca`: si responde, apunta la nota y el número de opiniones.
 
 4. **Visibilidad, pregunta por pregunta** (el ciclo de `docs/aeo.md`):
+   - **Google, con sus propias cifras**: `curl -H "authorization: Bearer $SOCIAL_CRON_SECRET" https://casavellarural.com/api/search-console?days=28` da los clics, las impresiones, el CTR y la posición media de los últimos 28 días, las 50 búsquedas y las 50 páginas con más impresiones, y lo mismo de los 28 días anteriores en `before` (`lib/gsc.js`; el periodo acaba hace tres días porque Google va con retraso). Apunta en el informe los totales frente al periodo anterior, las búsquedas que suben o bajan y, para cada pregunta de la tabla, la búsqueda real que más se le parece y su posición. Si una página tiene muchas impresiones y posición entre 5 y 20, es la candidata al cambio de la semana antes que cualquier otra. Si contesta `gsc_not_configured` o un error 403, dilo en el informe: falta dar acceso a la cuenta de servicio (ver `lib/gsc.js`).
    - Busca en la web (WebSearch) cada pregunta de `docs/aeo.md`, sección 1, tal como está escrita. Apunta si sale casavellarural.com o una ficha de La Casa Vella, en qué posición y qué fuentes salen en su lugar.
    - Diagnostica cada pregunta perdida (Rastreo, Floja, Falta, Terceros) y clasifica cada fuente nueva en propias, reclamar, ganar o corregir (secciones 2 y 3).
    - Mira si la pregunta del cambio de la semana pasada se ha movido.

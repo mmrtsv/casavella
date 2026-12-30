@@ -1,7 +1,8 @@
 // GET /llms.txt
 // The facts about La Casa Vella in plain text, for AI assistants (ChatGPT, Claude, Perplexity, Gemini…) that read the site.
 // Prices, discounts, times, the cancellation policy and the restaurant's open days come live from Maite, like the web.
-import { settings, policyText } from '../lib/booking.js';
+// The booked nights come from the same calendars as the booking form, so an assistant can tell whether dates are free.
+import { settings, policyText, STAYS, configured, calendar, addDays } from '../lib/booking.js';
 import { content } from '../lib/stays.js';
 
 const SITE = 'https://casavellarural.com';
@@ -9,8 +10,20 @@ const SITE = 'https://casavellarural.com';
 // checkout and the purchase, lib/weekly.js groups the visits)
 const TAG = 'utm_source=llms.txt&utm_medium=assistant';
 const euros = n => `${n} €`;
+const AHEAD = 90; // days of booked nights listed
 
-export function llms(S, C, today) {
+// Nights in a row as one range: ['2027-01-02', '2027-01-03', '2027-01-06'] reads "2027-01-02 to 2027-01-03, 2027-01-06"
+export function ranges(nights) {
+  const out = [];
+  for (const d of nights) {
+    const last = out.at(-1);
+    if (last && addDays(last[1], 1) === d) last[1] = d; else out.push([d, d]);
+  }
+  return out.map(([a, b]) => a === b ? a : `${a} to ${b}`).join(', ');
+}
+
+// busy: { stay: [booked nights] } for the stays whose calendar answered, or nothing when none did
+export function llms(S, C, today, busy) {
   const stay = k => {
     const c = C[k], st = S.stays[k];
     const price = st.weekend != null && st.weekend !== st.base
@@ -21,6 +34,8 @@ export function llms(S, C, today) {
   };
   const discounts = S.discounts.slice().sort((a, b) => a.nights - b.nights).map(d => `${d.pct} % off from ${d.nights} nights`).join(', ');
   const open = S.restaurant.open.filter(a => a.slice(0, 10) >= today);
+  const known = Object.keys(C).filter(k => busy?.[k]);
+  const booked = known.length ? `- Booked nights from ${today} to ${addDays(today, AHEAD)}, read from the booking calendars when this page was made (a night is named by the date it starts; for these units every other night in that period is free): ${known.map(k => `${C[k].name}: ${busy[k].length ? ranges(busy[k]) : 'none'}`).join('. ')}. Someone else may book in the meantime: the booking page checks again before payment.\n` : '';
   const day = a => new Date(a.slice(0, 10) + 'T12:00:00Z').toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }) + ' at ' + a.slice(11, 16);
   return `# La Casa Vella
 
@@ -45,7 +60,7 @@ ${Object.keys(C).map(stay).join('\n')}
 
 All units: air conditioning and heating, free fast wifi, free parking, private bathroom, smart TV and fridge, towels and bed linen included. The apartments have their own equipped kitchen. Garden with terrace.
 
-- Check-in from ${S.rules.checkin}, check-out until ${S.rules.checkout}.
+${booked}- Check-in from ${S.rules.checkin}, check-out until ${S.rules.checkout}.
 - Stays of ${S.rules.minNights} to ${S.rules.maxNights} nights${S.rules.maxAdvance ? `, bookable up to ${S.rules.maxAdvance} days ahead` : ''}.
 - Longer stays pay less: ${discounts}.
 - Cancellation: ${policyText(S.cancel, 'en')}
@@ -78,5 +93,15 @@ Guides to the area, with sources: ${SITE}/en/guides/ (Catalan: ${SITE}/guies/, S
 export async function onRequestGet({ env }) {
   const [S, C] = await Promise.all([settings(env), content(env)]);
   const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid' }).format(new Date());
-  return new Response(llms(S, C, today), { headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'public, max-age=3600' } });
+  const busy = {}, to = addDays(today, AHEAD);
+  // A calendar that fails or isn't connected leaves its stay out of the line; the rest of the page doesn't wait on it
+  await Promise.all(Object.keys(STAYS).filter(k => configured(env, k)).map(async k => {
+    try {
+      const nights = new Set();
+      for (const e of await (await calendar(env, k)).blocking(today, to))
+        for (let d = e.first < today ? today : e.first; d < e.until && d < to; d = addDays(d, 1)) nights.add(d);
+      busy[k] = [...nights].sort();
+    } catch (e) {}
+  }));
+  return new Response(llms(S, C, today, busy), { headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'public, max-age=3600' } });
 }

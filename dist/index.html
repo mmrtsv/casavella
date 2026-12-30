@@ -473,6 +473,8 @@ header.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; 
 
 .intro-sub { color: var(--muted); max-width: 56ch; }
 .stays-intro { color: var(--muted); max-width: 60ch; margin: -20px 0 36px; }
+.stays-intro:has(+ .stays-rules) { margin-bottom: 10px; }
+.stays-rules { margin-top: 0; }
 
 /* Name plaques */
 .plaques { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
@@ -1003,6 +1005,7 @@ footer { padding-bottom: 32px !important; }
       <a class="btn" href="#reservar">Consultar disponibilitat</a>
     </div>
     <p class="stays-intro">Habitacions amb bany privat, apartaments complets per a estades més llargues i un jardí amb terrassa per gaudir de l'aire lliure. <span data-discounts>Com més dies us quedeu, millor: un 5 % menys per a dues nits i un 10 % a partir de tres.</span></p>
+    <p class="stays-intro stays-rules" data-rules>Check-in a partir de les 15 h i check-out abans de les 11 h. Cancel·lació gratuïta fins a 7 dies abans del check-in; es retorna el 50 % fins a 2 dies abans. Després no es retorna res.</p>
     <div class="stays">
       <article class="stay" id="montserrat">
         <button class="stay-cover" type="button" data-stay="montserrat" aria-label="Veure les fotos de Montserrat">
@@ -1399,6 +1402,7 @@ const I18N = { es: {
 "On voleu dormir?": "¿Dónde queréis dormir?",
 "Canviar": "Cambiar",
 "Com més dies us quedeu, millor: un 5 % menys per a dues nits i un 10 % a partir de tres.": "Cuantos más días os quedéis, mejor: un 5 % menos por dos noches y un 10 % a partir de tres.",
+"Check-in a partir de les 15 h i check-out abans de les 11 h. Cancel·lació gratuïta fins a 7 dies abans del check-in; es retorna el 50 % fins a 2 dies abans. Després no es retorna res.": "Check-in a partir de las 15 h y check-out antes de las 11 h. Cancelación gratuita hasta 7 días antes del check-in; se devuelve el 50 % hasta 2 días antes. Después no se devuelve nada.",
 "Impostos inclosos.": "Impuestos incluidos.",
 "La teva reserva": "Tu reserva",
 "Les teves dades": "Tus datos",
@@ -1654,6 +1658,7 @@ const I18N = { es: {
 "On voleu dormir?": "Where would you like to stay?",
 "Canviar": "Change",
 "Com més dies us quedeu, millor: un 5 % menys per a dues nits i un 10 % a partir de tres.": "The longer you stay, the better: 5% off for two nights and 10% from three.",
+"Check-in a partir de les 15 h i check-out abans de les 11 h. Cancel·lació gratuïta fins a 7 dies abans del check-in; es retorna el 50 % fins a 2 dies abans. Després no es retorna res.": "Check-in from 15:00, check-out by 11:00. Free cancellation up to 7 days before check-in; 50% back up to 2 days before. No refund after that.",
 "Impostos inclosos.": "Taxes included.",
 "La teva reserva": "Your booking",
 "Les teves dades": "Your details",
@@ -2027,7 +2032,10 @@ fetch('/api/settings').then(r => r.ok ? r.json() : null).then(p => {
   if (p.content) applyContent(p.content);
   if (p.restaurant) applyTables(p.restaurant);
   if (p.menus) applyMenus(p.menus);
-  const pol = $('policy'); if (pol) pol.textContent = `${LANG === 'ca' || !p.cancel ? p.policy : policyText(p.cancel)} ${tr(`Check-in a partir de les ${hour(p.rules.checkin)} i check-out abans de les ${hour(p.rules.checkout)}.`, `Check-in a partir de las ${hour(p.rules.checkin)} y check-out antes de las ${hour(p.rules.checkout)}.`, `Check-in from ${hour(p.rules.checkin)}, check-out by ${hour(p.rules.checkout)}.`)}`;
+  // The same rules under the stays' title, where a visitor or an assistant reads them before choosing dates
+  const cancelTxt = LANG === 'ca' || !p.cancel ? p.policy : policyText(p.cancel), timesTxt = tr(`Check-in a partir de les ${hour(p.rules.checkin)} i check-out abans de les ${hour(p.rules.checkout)}.`, `Check-in a partir de las ${hour(p.rules.checkin)} y check-out antes de las ${hour(p.rules.checkout)}.`, `Check-in from ${hour(p.rules.checkin)}, check-out by ${hour(p.rules.checkout)}.`);
+  const pol = $('policy'); if (pol) pol.textContent = `${cancelTxt} ${timesTxt}`;
+  document.querySelectorAll('[data-rules]').forEach(el => { el.textContent = `${timesTxt} ${cancelTxt}`; });
 }).catch(() => {});
 const CONTACT_MSG = tr("Truca'ns o escriu-nos per WhatsApp al +34 667 40 98 59 i t'ho preparem.", 'Llámanos o escríbenos por WhatsApp al +34 667 40 98 59 y te lo preparamos.', "Call us or message us on WhatsApp at +34 667 40 98 59 and we'll arrange it.");
 // The cancellation policy in Spanish or English, from the same terms the server words in Catalan (lib/booking.js policyText)

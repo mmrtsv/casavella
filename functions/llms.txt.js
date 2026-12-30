@@ -36,6 +36,17 @@ export function llms(S, C, today, busy) {
   const open = S.restaurant.open.filter(a => a.slice(0, 10) >= today);
   const known = Object.keys(C).filter(k => busy?.[k]);
   const booked = known.length ? `- Booked nights from ${today} to ${addDays(today, AHEAD)}, read from the booking calendars when this page was made (a night is named by the date it starts; for these units every other night in that period is free): ${known.map(k => `${C[k].name}: ${busy[k].length ? ranges(busy[k]) : 'none'}`).join('. ')}. Someone else may book in the meantime: the booking page checks again before payment.\n` : '';
+  // The example link: the first Friday two weeks out or later with a stay free for two nights, so it is never in the past
+  // and an assistant that copies it lands on dates that can be booked
+  const eg = (() => {
+    let d = addDays(today, 14);
+    while (new Date(d + 'T12:00:00Z').getUTCDay() !== 5) d = addDays(d, 1);
+    for (let i = 0, f = d; i < 8; i++, f = addDays(f, 7)) {
+      const k = Object.keys(C).find(k => busy?.[k] && !busy[k].includes(f) && !busy[k].includes(addDays(f, 1)));
+      if (k) return { stay: k, from: f };
+    }
+    return { stay: Object.keys(C)[0], from: d };
+  })();
   const day = a => new Date(a.slice(0, 10) + 'T12:00:00Z').toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }) + ' at ' + a.slice(11, 16);
   return `# La Casa Vella
 
@@ -64,7 +75,7 @@ ${booked}- Check-in from ${S.rules.checkin}, check-out until ${S.rules.checkout}
 - Stays of ${S.rules.minNights} to ${S.rules.maxNights} nights${S.rules.maxAdvance ? `, bookable up to ${S.rules.maxAdvance} days ahead` : ''}.
 - Longer stays pay less: ${discounts}.
 - Cancellation: ${policyText(S.cancel, 'en')}
-- Book with live availability and instant payment at ${SITE}/en/?${TAG}#reservar. Booking links can carry the dates: ${SITE}/en/?in=2026-11-13&out=2026-11-15&stay=montserrat&guests=2&${TAG} (stay: montserrat, la-pineda, les-vinyes or figarot).
+- Book with live availability and instant payment at ${SITE}/en/?${TAG}#reservar. Booking links can carry the dates: ${SITE}/en/?in=${eg.from}&out=${addDays(eg.from, 2)}&stay=${eg.stay}&guests=2&${TAG} (stay: montserrat, la-pineda, les-vinyes or figarot).
 
 ## Restaurant
 

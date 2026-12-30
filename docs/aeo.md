@@ -2,6 +2,8 @@
 
 Cómo trabaja La Casa Vella su visibilidad en Google y en los asistentes de IA, pregunta por pregunta. Es el método con el que Granola multiplicó por 47 en siete meses los usuarios nuevos que le llegan de búsquedas con IA, según el [hilo de jam del 28 de octubre de 2026](https://x.com/wespreadjam/status/2115568290307469548), adaptado a una casa rural de cuatro alojamientos. Lo ejecuta cada semana la rutina (`docs/seo-rutina.md`, paso 4); `docs/seo.md` tiene el plan general.
 
+Desde el 30 de diciembre de 2026 cada ronda se puntúa (`docs/eval/README.md`, `python3 seo_eval.py`).
+
 La idea en una línea: no se publica más contenido a ciegas. Se mide qué preguntas de compra se pierden, se diagnostica por qué, se hace un cambio concreto y se vuelve a medir.
 
 ## 1. Las preguntas

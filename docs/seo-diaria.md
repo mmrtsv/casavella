@@ -16,6 +16,8 @@ La diaria solo hace lo que pierde valor si espera una semana. Volver a buscar ca
 
 5. **Agenda urgente**: solo si aparece un evento de los próximos 14 días a menos de 45 minutos que no esté en `content/agenda.json`, con fuente de este año y fecha exacta (las reglas del paso 2 de `docs/seo-rutina.md`). Lo demás espera al lunes.
 
-6. **Entrega**: si los pasos 4 o 5 cambian algún archivo, rama `seo/dia-AAAA-MM-DD` desde `origin/main`, `python3 build.py`, `git checkout origin/main -- dist/maite`, comprobación con Playwright de lo que cambie, y el paso 8 de `docs/seo-rutina.md` (integrar en `main` si todo pasa, pull request si no). Si no cambia nada, no hay commit.
+6. **Evaluación y mejora del día**: `python3 seo_eval.py` (cómo funciona, en `docs/eval/README.md`). Mira qué comprobación de la web falla o qué pregunta puntúa peor y haz **una** mejora propia que valga la pena: una comprobación que falla, una página floja para su pregunta, un dato que falta. Apúntala en `docs/eval/changes.json`. Si no hay ninguna que valga la pena, no se fuerza: un cambio que solo mueve el número no se hace. Las preguntas no se vuelven a buscar cada día (eso es del lunes).
 
-7. **Resumen** en castellano, corto: estado de la web, los borradores de foros con su enlace, menciones o datos nuevos y lo publicado. Si no hay nada que contar, una línea: «Sin novedades».
+7. **Entrega**: si los pasos 4, 5 o 6 cambian algún archivo, rama `seo/dia-AAAA-MM-DD` desde `origin/main`, `python3 build.py`, `git checkout origin/main -- dist/maite`, comprobación con Playwright de lo que cambie, y el paso 8 de `docs/seo-rutina.md` (integrar en `main` si todo pasa, pull request si no). Si no cambia nada, no hay commit.
+
+8. **Resumen** en castellano, corto: las dos notas de la evaluación y la mejora del día, estado de la web, los borradores de foros con su enlace, menciones o datos nuevos y lo publicado. Si no hay nada que contar, una línea: «Sin novedades».

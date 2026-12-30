@@ -56,6 +56,7 @@ Sigue el patrón que usan las agencias que trabajan con Claude: Claude reúne da
    - Mira si la pregunta del cambio de la semana pasada se ha movido.
    - Haz **un** cambio propio concreto para la pregunta que más pese (mejorar una página floja antes que crear otra). Si el cambio es una guía nueva, cuenta como la guía del paso 2b.
    - Añade la columna de hoy al seguimiento (sección 6) y actualiza la tabla de fuentes.
+   - Apunta la ronda en `docs/eval/rounds/AAAA-MM-DD.json` con los puntos de cada pregunta (0 a 3, `docs/eval/README.md`), el cambio de la semana en `docs/eval/changes.json`, y ejecuta `python3 seo_eval.py`. Las dos notas y cómo han cambiado desde el lunes anterior van en el informe.
    Si algún sitio publica datos que no coinciden con los de `docs/seo.md` (NAP), apúntalo como fuente a corregir.
 
 5. **Publicación de la ficha de Google**: se publica sola. Escribe `content/gbp/AAAA-MM-DD-tema.json` con `id` (el mismo nombre), `date` (el día que debe salir, normalmente el martes), `lang` (`ca`), `text` (hasta 1.500 caracteres, a partir de algo real: un día que abre el restaurante según `/api/settings`, un evento de la agenda, una temporada; sin teléfonos, que Google rechaza, ni almohadillas), `image` (una de `/img/`) y `link` (la web, o `#reservar` / `?in=&out=` con fechas libres). El cron la publica ese día desde las 9 h (`lib/gbp.js`). Los posts de Instagram que se publican desde Maite también van solos a la ficha.
@@ -70,7 +71,7 @@ Sigue el patrón que usan las agencias que trabajan con Claude: Claude reúne da
 
 8. **Entrega**: commit claro y push de la rama. Después, si todo lo del paso 6 ha salido bien:
    - `git fetch origin main` y `git merge origin/main` en la rama; vuelve a ejecutar `python3 build.py` y `git checkout origin/main -- dist/maite`, y repite la comprobación del paso 6.
-   - `git push origin HEAD:main`. Cloudflare publica en uno o dos minutos; comprueba con `curl` que `/` responde 200 y que la agenda nueva está en el HTML. Después, `python3 indexnow.py` avisa a Bing (el buscador de ChatGPT) de todas las páginas del sitemap.
+   - `git push origin HEAD:main` (donde la sesión solo puede escribir en su rama: pull request a `main` y la integra ella misma). Cloudflare publica en uno o dos minutos; comprueba con `curl` que `/` responde 200 y que la agenda nueva está en el HTML. Después, `python3 indexnow.py` avisa a Bing (el buscador de ChatGPT) de todas las páginas del sitemap.
    - Si algo falla (conflicto, comprobación en rojo, una fuente dudosa), no integres: abre una pull request a `main` con el problema explicado al principio, para que la revise el dueño.
    El informe va siempre en el commit, aunque la agenda no cambie.
 

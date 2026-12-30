@@ -1,0 +1,93 @@
+[
+ {
+  "id": "P16",
+  "lang": "es",
+  "query": "escapada romántica cerca de Barcelona fin de semana",
+  "page": "/es/guias/fin-de-semana-en-el-penedes/"
+ },
+ {
+  "id": "P17",
+  "lang": "en",
+  "query": "romantic getaway near Barcelona countryside vineyards",
+  "page": "/en/guides/weekend-in-the-penedes-from-barcelona/"
+ },
+ {
+  "id": "P18",
+  "lang": "es",
+  "query": "escapada rural cerca de Barcelona con encanto",
+  "page": "/es/"
+ },
+ {
+  "id": "P19",
+  "lang": "es",
+  "query": "qué hacer cerca de Barcelona en coche un fin de semana",
+  "page": "/es/guias/fin-de-semana-en-el-penedes/"
+ },
+ {
+  "id": "P20",
+  "lang": "ca",
+  "query": "escapada de cap de setmana a prop de Barcelona",
+  "page": "/guies/cap-de-setmana-al-penedes/"
+ },
+ {
+  "id": "P14",
+  "lang": "es",
+  "query": "casa rural con restaurante cerca de Barcelona escapada pareja",
+  "page": "/es/"
+ },
+ {
+  "id": "P1",
+  "lang": "es",
+  "query": "casa rural cerca de Montserrat para dos personas",
+  "page": "/es/"
+ },
+ {
+  "id": "P2",
+  "lang": "es",
+  "query": "dónde dormir cerca de Sant Sadurní d'Anoia cavas",
+  "page": "/es/guias/cavas-de-sant-sadurni/"
+ },
+ {
+  "id": "P4",
+  "lang": "en",
+  "query": "where to stay near Montserrat and Penedès wineries instead of Barcelona",
+  "page": "/en/"
+ },
+ {
+  "id": "P5",
+  "lang": "es",
+  "query": "apartamento rural con cocina cerca de Barcelona fin de semana Penedès",
+  "page": "/es/apartamentos/"
+ },
+ {
+  "id": "P7",
+  "lang": "es",
+  "query": "escapada fin de semana Montserrat y cavas dónde alojarse",
+  "page": "/es/guias/fin-de-semana-en-el-penedes/"
+ },
+ {
+  "id": "P15",
+  "lang": "en",
+  "query": "Montserrat day trip from Barcelona or stay overnight nearby village",
+  "page": "/en/guides/montserrat-from-el-bedorc/"
+ },
+ {
+  "id": "P8",
+  "lang": "es",
+  "query": "calçotada cerca de Barcelona 2027",
+  "page": "/es/guias/temporada-de-calcots-2027/"
+ },
+ {
+  "id": "P9",
+  "lang": "es",
+  "query": "restaurante para grupo de 12 personas Anoia Piera celebración",
+  "page": "/es/restaurante/"
+ },
+ {
+  "id": "P10",
+  "lang": "es",
+  "query": "La Casa Vella El Bedorc Piera",
+  "page": "/",
+  "facts": "El Bedorc (Piera), entrada desde las 15:00, salida hasta las 11:00"
+ }
+]

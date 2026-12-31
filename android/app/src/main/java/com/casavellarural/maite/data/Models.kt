@@ -8,14 +8,6 @@ import kotlinx.serialization.json.JsonElement
 @Serializable
 data class Policy(val fullDays: Int? = null, val partialDays: Int? = null, val partialPct: Int = 0)
 
-/** The travellers' details from the form on the web (/api/maite/guests) */
-@Serializable
-data class Travellers(val at: String = "", val people: List<Traveller> = emptyList())
-@Serializable
-data class Traveller(val name: String = "", val rows: List<TravellerRow> = emptyList())
-@Serializable
-data class TravellerRow(val k: String, val v: String)
-
 @Serializable
 data class Booking(
     val id: String, val stay: String, val first: String, val until: String, val kind: String, val title: String = "",
@@ -23,8 +15,7 @@ data class Booking(
     val guests: Int? = null, val amount: Long? = null, val settled: Boolean = false, val refunded: Long = 0,
     val was: String = "", val source: String = "", val arrival: String = "", val notes: String = "",
     val stripe: String = "", val link: String = "", val checkin: String = "", val checkout: String = "",
-    val docs: Boolean = false, val police: Boolean = false, val docsFolder: String = "", val ref: String = "",
-    val formSent: String = "", val formDone: Boolean = false, val formPeople: Int = 0,
+    val docs: Boolean = false, val police: Boolean = false, val docsFolder: String = "", val ref: String = "", val docsAsked: String = "",
     val method: String = "", val memo: String = "", val policy: Policy? = null,
 ) {
     val key get() = "$stay|$id"

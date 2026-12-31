@@ -1,26 +1,27 @@
-// POST /api/guests  { r, people: [...] }  The travellers' details from /registre (lib/guests.js). r: the code of the link.
-// Answers never carry the details back: whoever has the link can send them (again, if something was wrong), not read them.
-// Errors the page explains: link (wrong, cancelled or past), people (how many), fields ({ i, fields } per traveller).
+// POST /api/guests?r=<code of the link>  (body: the file)  One ID document from the guest's page, /registre (lib/guests.js).
+// It goes to the booking's folder in Google Drive. Nothing here reads documents back: the link only lets someone add them.
+// Errors the page explains: link (wrong, cancelled or past), doc_type, doc_size, full (too many files).
 import { json } from '../../lib/booking.js';
-import { content } from '../../lib/stays.js';
-import { fromLink, traveller, ageOn, save } from '../../lib/guests.js';
+import { fromLink, MAX_FILES } from '../../lib/guests.js';
+import { saveDoc, driveConfigured, DOC_TYPES, DOC_MAX } from '../../lib/drive.js';
 import { pushLater, nights, stayName, phrase } from '../../lib/push.js';
 
+const EXT = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/heic': 'heic', 'image/heif': 'heif', 'image/webp': 'webp', 'application/pdf': 'pdf' };
+
 export async function onRequestPost({ request, env, waitUntil }) {
-  const b = await request.json().catch(() => ({}));
-  const hit = await fromLink(env, b?.r).catch(() => null);
+  const type = (request.headers.get('content-type') || '').split(';')[0];
+  if (!DOC_TYPES.includes(type)) return json({ error: 'doc_type' }, 400);
+  if (Number(request.headers.get('content-length')) > DOC_MAX) return json({ error: 'doc_size' }, 400);
+  if (!driveConfigured(env)) return json({ error: 'docs_not_configured' }, 503);
+  const hit = await fromLink(env, new URL(request.url).searchParams.get('r')).catch(() => null);
   if (!hit) return json({ error: 'link' }, 404);
-  const max = (await content(env))[hit.b.stay].max;
-  if (!Array.isArray(b.people) || !b.people.length || b.people.length > Math.max(max, hit.b.guests || 0)) return json({ error: 'people' }, 400);
-  const list = b.people.map(x => traveller(x, hit.b.first));
-  const wrong = list.map((x, i) => ({ i, fields: x.bad })).filter(x => x.fields);
-  if (wrong.length) return json({ error: 'fields', wrong }, 400);
-  const people = list.map(x => x.person);
-  if (!people.some(p => ageOn(p.birth, hit.b.first) >= 18)) return json({ error: 'adult' }, 400);
-  await save(env, hit.b, people);
-  const first = !hit.b.formDone;
-  // New details have to be sent to the Mossos again
-  await hit.cal.patch(hit.b.id, { extendedProperties: { private: { regDone: 'yes', regPeople: String(people.length), police: '' } } });
-  if (first) pushLater(waitUntil, env, { title: 'Dades dels hostes rebudes', body: phrase(hit.b.name || hit.b.title, stayName(hit.b.stay), nights(hit.b.first, hit.b.until)), type: 'docs', stay: hit.b.stay, id: hit.b.id });
+  const { cal, ev, b } = hit, n = (Number(ev.extendedProperties.private.regFiles) || 0) + 1;
+  if (n > MAX_FILES) return json({ error: 'full' }, 400);
+  const bytes = await request.arrayBuffer();
+  if (!bytes.byteLength || bytes.byteLength > DOC_MAX) return json({ error: 'doc_size' }, 400);
+  try { await saveDoc(env, cal, ev, b, { name: `Hoste ${String(n).padStart(2, '0')}.${EXT[type]}`, type, bytes }, { regFiles: String(n) }); }
+  catch (e) { console.log('guest document', String(e.message || e)); return json({ error: 'drive' }, 502); }
+  // The first document of a booking tells the phones; the rest of the files are the same news
+  if (!b.docs) pushLater(waitUntil, env, { title: 'Documents rebuts', body: phrase(b.name || b.title, stayName(b.stay), nights(b.first, b.until)), type: 'docs', stay: b.stay, id: b.id });
   return json({ ok: true });
 }

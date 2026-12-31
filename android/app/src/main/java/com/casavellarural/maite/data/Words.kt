@@ -24,7 +24,7 @@ val ERRORS = mapOf(
     "restaurant" to "Revisa els horaris del restaurant: cada servei necessita nom, algun dia, les hores i les places",
     "restaurant_not_configured" to "Falta connectar el calendari del restaurant (CAL_RESTAURANT)", "calendar" to "Google Calendar no deixa llegir el calendari del restaurant: comprova que CAL_RESTAURANT és l'ID bo i que el calendari està compartit amb el compte de servei amb permís per fer canvis", "time" to "Revisa l'hora", "people" to "Revisa el nombre de persones",
     "doc_size" to "El document és massa gran (màxim 15 MB)", "docs_not_configured" to "Falta connectar la carpeta de Google Drive dels documents",
-    "form_email" to "No s'ha pogut enviar el correu amb el formulari",
+    "docs_email" to "No s'ha pogut enviar el correu",
     "drive" to "Google Drive no ha deixat desar el document", "social_full" to "La graella ja té 150 posts: treu-ne algun abans de confirmar-ne més",
     "sheet_link" to "Aquest enllaç no és d'un full de Google", "sheet_access" to "Google no deixa llegir aquest full amb el compte de Maite: comprova que l'enllaç és el del full",
     "sheet_columns" to "El full no té les columnes Data i Import a la primera pestanya", "sheet" to "No s'ha pogut llegir el full de despeses", "ai_chat" to "Claude no ha pogut respondre. Torna-ho a provar.",
@@ -35,8 +35,6 @@ val ERRORS = mapOf(
 fun isBooking(b: Booking) = b.kind == "paid" || b.kind == "pending" || b.kind == "manual"
 fun atHome(b: Booking) = b.checkin.isNotEmpty() && b.checkout.isEmpty()
 fun hasDocs(b: Booking) = b.docs && b.docsFolder.isNotEmpty()
-/** The form the guest fills in on the web, or files in the booking's Drive folder */
-fun hasPapers(b: Booking) = b.formDone || hasDocs(b)
 fun who(b: Booking) = when (b.kind) { "block" -> b.title.ifEmpty { "Tancat" }; "other" -> b.title; else -> b.name.ifEmpty { b.title } }
 
 data class Check(val k: String, val label: String, val ok: Boolean)
@@ -44,7 +42,7 @@ fun checklist(b: Booking) = listOf(
     Check("pay", "Pagament", b.kind == "paid" || (b.kind == "manual" && b.settled)),
     Check("email", "Correu", b.email.isNotEmpty()),
     Check("phone", "Telèfon", b.phone.isNotEmpty()),
-    Check("docs", "Documents", hasPapers(b)),
+    Check("docs", "Documents", hasDocs(b)),
     Check("checkin", "Check-in", b.checkin.isNotEmpty()),
     Check("checkout", "Check-out", b.checkout.isNotEmpty()),
 )

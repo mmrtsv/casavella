@@ -3,7 +3,6 @@
 // and for web bookings, `refund` cents go back to the guest's card through Stripe.
 import { STAYS, configured, calendar, stripe, json, euros } from '../../../lib/booking.js';
 import { asBooking } from '../../../lib/maite.js';
-import { forget } from '../../../lib/guests.js';
 import { pushLater, nights, stayName, phrase } from '../../../lib/push.js';
 
 export async function onRequestPost({ request, env, data, waitUntil }) {
@@ -46,8 +45,6 @@ export async function onRequestPost({ request, env, data, waitUntil }) {
     description: `Cancel·lada a Maite per ${data.user} el ${when}.` + (refunded ? ` Retornats ${euros(refunded)} per Stripe.` : '') + '\n\n' + (ev.description || ''),
     extendedProperties: { private: { ...p, lcv: 'cancelled', was: bk.kind, refunded: String(refunded), by: data.user } },
   });
-  // Nobody stays, so there is no reason to keep the travellers' details
-  if (env.MAITE) waitUntil(forget(env, b.stay, b.id).catch(() => {}));
   pushLater(waitUntil, env, { title: 'Reserva cancel·lada', body: phrase(bk.name || bk.title, stayName(b.stay), nights(bk.first, bk.until), refunded && `retornats ${euros(refunded)}`),
     type: 'cancelled', stay: b.stay, id: b.id }, data.user);
   return json({ ok: true, refunded });

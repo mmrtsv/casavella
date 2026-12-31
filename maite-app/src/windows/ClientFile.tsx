@@ -10,7 +10,7 @@ import { allBookings, getState, keyOf, setBooking, shortName, stayName, reload, 
 import { closeDetail, openCancel, openDetail, useUI } from '../lib/ui';
 import { day, euro, longDay, nightsBetween, nitsTxt, range, stamp, TODAY, cap } from '../lib/dates';
 import { atHome, dueList, hasDocs, isBooking, METHOD, PAYTYPE, policyText, SOURCE, WALLET, who } from '../lib/words';
-import type { Booking, Payment, Travellers } from '../lib/types';
+import type { Booking, Payment } from '../lib/types';
 
 const btn = (variant: 'secondary' | 'tertiary' | 'ghost' = 'secondary') => buttonVariants({ variant, size: 'sm' }) as unknown as string;
 const payments: Record<string, Payment> = {};
@@ -61,9 +61,9 @@ async function save(b: Booking, set: Record<string, unknown>) {
   }
 }
 
-function Row({ ok, title, sub, children, control }: { ok?: boolean; title: ReactNode; sub?: ReactNode; children?: ReactNode; control?: ReactNode }) {
+function Row({ ok, title, sub, children, control, wrap }: { ok?: boolean; title: ReactNode; sub?: ReactNode; children?: ReactNode; control?: ReactNode; wrap?: boolean }) {
   return (
-    <div className="flex items-center gap-3.5 px-4 py-3.5">
+    <div className={`flex items-center gap-3.5 px-4 py-3.5 ${wrap ? 'max-sm:flex-wrap' : ''}`}>
       {control ?? <span className={`grid size-[22px] shrink-0 place-items-center rounded-full ${ok ? 'bg-accent text-accent-foreground' : 'shadow-[inset_0_0_0_1.5px_color-mix(in_oklab,var(--foreground)_38%,transparent)]'}`} aria-hidden="true">{ok && <Check size={13} strokeWidth={3} />}</span>}
       <div className="min-w-0 flex-1"><div className="text-sm font-medium">{title}</div>{sub && <div className="mt-0.5 text-[13px] text-muted">{sub}</div>}</div>
       {children}
@@ -77,44 +77,17 @@ function Tick({ b, k, label }: { b: Booking; k: 'settled' | 'police'; label: str
     </Checkbox>
   );
 }
-// The travellers' details: the guest fills them in on the web, from the link in the email that goes out a week before
-function Guests({ b }: { b: Booking }) {
-  const [busy, setBusy] = useState(false);
-  const [open, setOpen] = useState(false);
-  const [data, setData] = useState<Travellers | null>(null);
-  const send = async () => {
-    setBusy(true);
-    try { setBooking((await api<{ booking: Booking }>('guests', { method: 'POST', body: { stay: b.stay, id: b.id } })).booking); done('Formulari enviat'); } catch (e) { toastError(e); }
-    setBusy(false);
-  };
-  const show = async () => {
-    if (open) { setOpen(false); return; }
-    setBusy(true);
-    try { setData(await api<Travellers>(`guests?stay=${b.stay}&id=${encodeURIComponent(b.id)}`)); setOpen(true); } catch (e) { toastError(e); }
-    setBusy(false);
-  };
-  const can = b.kind !== 'pending' && !!b.email && b.until >= TODAY;
-  return (
-    <>
-      <Row ok={b.formDone} title="Dades dels viatgers"
-        sub={b.formDone ? (b.formPeople === 1 ? '1 persona' : `${b.formPeople} persones`) : b.formSent ? `Formulari enviat el ${day(b.formSent)}, encara sense omplir` : b.email ? "El formulari s'envia set dies abans de l'arribada." : 'Falta el correu per enviar el formulari.'}>
-        {b.formDone ? <Button size="sm" variant="secondary" isPending={busy} onPress={show}>{open ? 'Amaga' : 'Mostra'}</Button>
-          : can && <Button size="sm" variant="secondary" isPending={busy} onPress={send}><Send size={15} />{b.formSent ? "Torna'l a enviar" : 'Envia ara'}</Button>}
-      </Row>
-      {open && data?.people.map((p, i) => (
-        <div key={i} className="px-4 py-3.5">
-          <h4 className="text-sm font-medium">{p.name}</h4>
-          <dl className="mt-2 grid grid-cols-[130px_1fr] gap-x-4 gap-y-1 text-sm">{p.rows.map(r => <div key={r.k} className="contents"><dt className="text-muted">{r.k}</dt><dd className="min-w-0 select-all break-words">{r.v}</dd></div>)}</dl>
-        </div>
-      ))}
-      {b.formDone && <Row title="Registre als Mossos" sub={b.police ? 'Enviat' : 'Pendent. El termini és de 24 hores des de l\'arribada.'} control={<Tick b={b} k="police" label="Enviat als Mossos" />} />}
-    </>
-  );
-}
 // ID documents: done only once photos or PDFs are uploaded to the booking's folder in Google Drive (no ticking by hand)
 function Docs({ b }: { b: Booking }) {
   const input = useRef<HTMLInputElement>(null);
   const [left, setLeft] = useState(0);
+  const [asking, setAsking] = useState(false);
+  // The email with the link to upload them goes out by itself a week before (lib/guests.js); this sends it now
+  const ask = async () => {
+    setAsking(true);
+    try { setBooking((await api<{ booking: Booking }>('guests', { method: 'POST', body: { stay: b.stay, id: b.id } })).booking); done("Correu enviat a l'hoste"); } catch (e) { toastError(e); }
+    setAsking(false);
+  };
   const upload = async (files: FileList | null) => {
     const list = [...(files || [])];
     if (!list.length) return;
@@ -127,8 +100,10 @@ function Docs({ b }: { b: Booking }) {
     if (ok) done(ok === 1 ? 'Document desat a Drive' : `${ok} documents desats a Drive`);
   };
   return (
-    <Row ok={hasDocs(b)} title="Documents d'identitat" sub={hasDocs(b) ? `A Google Drive${b.ref ? `, reserva ${b.ref}` : ''}` : b.formDone ? 'No calen: ja tens les dades.' : 'Només si no poden omplir el formulari.'}>
-      <div className="flex shrink-0 flex-wrap justify-end gap-1.5">
+    <>
+    <Row wrap ok={hasDocs(b)} title="Documents d'identitat" sub={hasDocs(b) ? `A Google Drive${b.ref ? `, reserva ${b.ref}` : ''}` : b.docsAsked ? `Demanats per correu el ${day(b.docsAsked)}` : 'DNI o passaport de tots els hostes. A les reserves noves es demanen per correu set dies abans.'}>
+      <div className="flex shrink-0 flex-wrap gap-1.5 max-sm:w-full max-sm:pl-9 sm:justify-end">
+        {!hasDocs(b) && b.email && b.kind !== 'pending' && b.until >= TODAY && <Button size="sm" variant="secondary" isPending={asking} onPress={ask}><Send size={15} />{b.docsAsked ? "Torna'ls a demanar" : "Demana'ls"}</Button>}
         {b.docsFolder && <a className={btn()} href={b.docsFolder} target="_blank" rel="noopener"><FolderOpen size={15} />Carpeta</a>}
         <Button size="sm" variant="secondary" isPending={left > 0} onPress={() => input.current?.click()}>
           {left > 0 ? <><Spinner size="sm" color="current" />Pujant{left > 1 ? ` (${left})` : ''}</> : <><Upload size={15} />{b.docsFolder ? "Puja'n més" : 'Puja'}</>}
@@ -136,6 +111,8 @@ function Docs({ b }: { b: Booking }) {
         <input ref={input} type="file" multiple accept="image/*,application/pdf" className="hidden" aria-label="Documents d'identitat" onChange={e => upload(e.target.files)} />
       </div>
     </Row>
+    {hasDocs(b) && <Row title="Registre als Mossos" sub={b.police ? 'Enviat' : "Pendent. El termini és de 24 hores des de l'arribada."} control={<Tick b={b} k="police" label="Enviat als Mossos" />} />}
+    </>
   );
 }
 function Moment({ b, k, label, when }: { b: Booking; k: 'checkin' | 'checkout'; label: string; when: string }) {
@@ -186,7 +163,6 @@ function Overview({ b, toClient }: { b: Booking; toClient: () => void }) {
         {b.kind === 'manual' && <Row title="Cobrada" sub={`${b.amount != null ? euro(b.amount) : 'Sense import'}${b.method ? `, ${METHOD[b.method]}` : ''}`} control={<Tick b={b} k="settled" label="Cobrada" />} />}
         <Row ok={!!b.email} title="Correu" sub={b.email || 'Falta'}><Button size="sm" variant="ghost" onPress={toClient}>{b.email ? 'Canvia' : 'Afegeix'}</Button></Row>
         <Row ok={!!b.phone} title="Telèfon" sub={b.phone || 'Falta'}><Button size="sm" variant="ghost" onPress={toClient}>{b.phone ? 'Canvia' : 'Afegeix'}</Button></Row>
-        <Guests b={b} />
         <Docs b={b} />
         <Moment b={b} k="checkin" label="Check-in" when={`${day(b.first)}, a partir de les ${rules?.checkin || '15:00'}`} />
         <Moment b={b} k="checkout" label="Check-out" when={`${day(b.until)}, abans de les ${rules?.checkout || '11:00'}`} />
@@ -282,7 +258,6 @@ function ClientTab({ b }: { b: Booking }) {
       <Contact b={b} k="email" label="Correu" type="email" />
       <Contact b={b} k="phone" label="Telèfon" type="tel" />
       <div className="divide-y divide-separator overflow-hidden card">
-        <Guests b={b} />
         <Docs b={b} />
       </div>
       <h3 className="pt-2 text-base font-semibold">Altres estades</h3>

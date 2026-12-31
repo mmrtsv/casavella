@@ -5,12 +5,9 @@ export interface Booking {
   id: string; stay: string; first: string; until: string; kind: Kind; title: string; blocks: boolean;
   name: string; email: string; phone: string; guests: number | null; amount: number | null;
   settled: boolean; refunded: number; was: string; source: string; arrival: string; notes: string;
-  stripe: string; link: string; checkin: string; checkout: string; docs: boolean; police: boolean; docsFolder: string; ref: string;
-  formSent: string; formDone: boolean; formPeople: number;
+  stripe: string; link: string; checkin: string; checkout: string; docs: boolean; police: boolean; docsFolder: string; ref: string; docsAsked: string;
   method: string; memo: string; policy: Policy | null;
 }
-// The travellers' details from the form on the web (/api/maite/guests)
-export interface Travellers { at: string; people: { name: string; rows: { k: string; v: string }[] }[] }
 export interface Stay { id: string; name: string; short: string; max: number }
 // Closed unless Maite opens it: each opening is a day and a time ('2026-12-31T21:00'), each with `seats`
 export interface RestaurantSettings { online: boolean; maxParty: number; minHours: number; seats: number; open: string[] }

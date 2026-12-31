@@ -22,7 +22,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.text.selection.SelectionContainer
 
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Checkbox
@@ -58,7 +57,6 @@ import com.casavellarural.maite.data.SOURCE
 import com.casavellarural.maite.data.TODAY
 import com.casavellarural.maite.data.WALLET
 import com.casavellarural.maite.data.atHome
-import com.casavellarural.maite.data.Travellers
 import com.casavellarural.maite.data.cap
 import com.casavellarural.maite.data.day
 import com.casavellarural.maite.data.dueList
@@ -211,7 +209,6 @@ private fun Overview(b: Booking, toClient: () -> Unit) {
         }
         Divider(); Row2(b.email.isNotEmpty(), "Correu", b.email.ifEmpty { "Falta" }) { Btn(if (b.email.isNotEmpty()) "Canvia" else "Afegeix", toClient, look = Look.Ghost) }
         Divider(); Row2(b.phone.isNotEmpty(), "Telèfon", b.phone.ifEmpty { "Falta" }) { Btn(if (b.phone.isNotEmpty()) "Canvia" else "Afegeix", toClient, look = Look.Ghost) }
-        Divider(); Guests(b)
         Divider(); Docs(b)
         Divider(); Moment(b, "checkin", "Check-in", "${day(b.first)}, a partir de les ${rules?.checkin ?: "15:00"}")
         Divider(); Moment(b, "checkout", "Check-out", "${day(b.until)}, abans de les ${rules?.checkout ?: "11:00"}")
@@ -241,51 +238,21 @@ private fun Memo(b: Booking) {
         onBlur = { if (v != b.memo) saveCheck(b, mapOf("memo" to v)) })
 }
 
-// The travellers' details: the guest fills them in on the web, from the link in the email that goes out a week before
-@Composable
-private fun Guests(b: Booking) {
-    var busy by remember(b.key) { mutableStateOf(false) }
-    var data by remember(b.key) { mutableStateOf<Travellers?>(null) }
-    val scope = rememberCoroutineScope()
-    fun run(job: suspend () -> Unit) { scope.launch { busy = true; try { job() } catch (e: Exception) { Toasts.error(e) }; busy = false } }
-    val sub = when {
-        b.formDone -> if (b.formPeople == 1) "1 persona" else "${b.formPeople} persones"
-        b.formSent.isNotEmpty() -> "Formulari enviat el ${day(b.formSent)}, encara sense omplir"
-        b.email.isNotEmpty() -> "El formulari s'envia set dies abans de l'arribada."
-        else -> "Falta el correu per enviar el formulari."
-    }
-    Row2(b.formDone, "Dades dels viatgers", sub) {
-        if (busy) CircularProgressIndicator(Modifier.size(16.dp), color = T.accent, strokeWidth = 2.dp)
-        else if (b.formDone) Btn(if (data != null) "Amaga" else "Mostra", {
-            if (data != null) data = null else run { data = Api.get<Travellers>("guests?stay=${b.stay}&id=${Uri.encode(b.id)}") }
-        }, look = Look.Secondary)
-        else if (b.kind != "pending" && b.email.isNotEmpty() && b.until >= TODAY) Btn(if (b.formSent.isNotEmpty()) "Torna'l a enviar" else "Envia ara", {
-            run { Maite.setBooking(Api.post<BookingResponse>("guests", mapOf("stay" to b.stay, "id" to b.id)).booking); Toasts.done("Formulari enviat") }
-        }, look = Look.Secondary)
-    }
-    data?.people?.forEach { p ->
-        Divider()
-        SelectionContainer {
-            Column(Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text(p.name, style = Type.sm, fontWeight = FontWeight.Medium)
-                p.rows.forEach { r -> Row { Text(r.k, style = Type.sm, color = T.muted, modifier = Modifier.width(130.dp)); Text(r.v, style = Type.sm, modifier = Modifier.weight(1f)) } }
-            }
-        }
-    }
-    if (b.formDone) {
-        Divider()
-        Row2(null, "Registre als Mossos", if (b.police) "Enviat" else "Pendent. El termini és de 24 hores des de l'arribada.", control = {
-            Checkbox(b.police, { saveCheck(b, mapOf("police" to it)) }, Modifier.size(22.dp), colors = CheckboxDefaults.colors(checkedColor = T.accent, checkmarkColor = T.onAccent))
-        })
-    }
-}
-
 // ID documents: done only once photos or PDFs are uploaded to the booking's folder in Google Drive
 @Composable
 private fun Docs(b: Booking) {
     val context = LocalContext.current
     var left by remember { mutableStateOf(0) }
     val scope = rememberCoroutineScope()
+    // The email with the link to upload them goes out by itself a week before (lib/guests.js); this sends it now
+    var asking by remember(b.key) { mutableStateOf(false) }
+    fun ask() {
+        scope.launch {
+            asking = true
+            try { Maite.setBooking(Api.post<BookingResponse>("guests", mapOf("stay" to b.stay, "id" to b.id)).booking); Toasts.done("Correu enviat a l'hoste") } catch (e: Exception) { Toasts.error(e) }
+            asking = false
+        }
+    }
     fun upload(uris: List<Uri>) {
         if (uris.isEmpty()) return
         scope.launch {
@@ -306,7 +273,7 @@ private fun Docs(b: Booking) {
     var shot by remember { mutableStateOf<Uri?>(null) }
     val camera = rememberLauncherForActivityResult(ActivityResultContracts.TakePicture()) { ok -> if (ok) shot?.let { upload(listOf(it)) } }
     Column {
-        Row2(hasDocs(b), "Documents d'identitat", if (hasDocs(b)) "A Google Drive${if (b.ref.isNotEmpty()) ", reserva ${b.ref}" else ""}" else if (b.formDone) "No calen: ja tens les dades." else "Només si no poden omplir el formulari.")
+        Row2(hasDocs(b), "Documents d'identitat", if (hasDocs(b)) "A Google Drive${if (b.ref.isNotEmpty()) ", reserva ${b.ref}" else ""}" else if (b.docsAsked.isNotEmpty()) "Demanats per correu el ${day(b.docsAsked)}" else "DNI o passaport de tots els hostes. A les reserves noves es demanen per correu set dies abans.")
         Row(Modifier.fillMaxWidth().padding(start = 48.dp, end = 14.dp, bottom = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             if (left > 0) Row(verticalAlignment = Alignment.CenterVertically) { CircularProgressIndicator(Modifier.size(16.dp), color = T.accent, strokeWidth = 2.dp); Text("  Pujant${if (left > 1) " ($left)" else ""}", style = Type.sm) }
             else {
@@ -314,6 +281,15 @@ private fun Docs(b: Booking) {
                 Btn(if (b.docsFolder.isNotEmpty()) "Puja'n més" else "Puja", { files.launch(arrayOf("image/*", "application/pdf")) }, look = Look.Secondary, icon = R.drawable.ic_upload)
                 if (b.docsFolder.isNotEmpty()) Btn("Carpeta", { open(context, b.docsFolder) }, look = Look.Ghost, icon = R.drawable.ic_folder_open)
             }
+        }
+        if (!hasDocs(b) && b.email.isNotEmpty() && b.kind != "pending" && b.until >= TODAY) Row(Modifier.padding(start = 48.dp, end = 14.dp, bottom = 12.dp)) {
+            Btn(if (b.docsAsked.isNotEmpty()) "Torna'ls a demanar per correu" else "Demana'ls per correu", { if (!asking) ask() }, look = Look.Secondary, icon = R.drawable.ic_mail)
+        }
+        if (hasDocs(b)) {
+            Divider()
+            Row2(null, "Registre als Mossos", if (b.police) "Enviat" else "Pendent. El termini és de 24 hores des de l'arribada.", control = {
+                Checkbox(b.police, { saveCheck(b, mapOf("police" to it)) }, Modifier.size(22.dp), colors = CheckboxDefaults.colors(checkedColor = T.accent, checkmarkColor = T.onAccent))
+            })
         }
     }
 }
@@ -432,7 +408,7 @@ private fun ClientTab(b: Booking) {
     Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
         Contact(b, "email", "Correu")
         Contact(b, "phone", "Telèfon")
-        Card(Modifier.fillMaxWidth()) { Guests(b); Divider(); Docs(b) }
+        Card(Modifier.fillMaxWidth()) { Docs(b) }
         Text("Altres estades", style = Type.base, fontWeight = FontWeight.SemiBold)
         if (history.isEmpty()) Text(if (b.email.isNotEmpty() || b.phone.isNotEmpty()) "Cap altra estada amb aquest correu o telèfon." else "Afegeix el correu o el telèfon per veure si ja ha estat a casa.", style = Type.sm, color = T.muted)
         else Card(Modifier.fillMaxWidth()) {

@@ -26,6 +26,7 @@ export const ERRORS: Record<string, string> = {
   sheet_link: "Aquest enllaç no és d'un full de Google", sheet_access: "Google no deixa llegir aquest full amb el compte de Maite: comprova que l'enllaç és el del full",
   sheet_columns: 'El full no té les columnes Data i Import a la primera pestanya', sheet: "No s'ha pogut llegir el full de despeses",
   ai_chat: "Claude no ha pogut respondre. Torna-ho a provar.",
+  docs_email: "No s'ha pogut enviar el correu",
   docs_not_configured: 'Falta connectar la carpeta de Google Drive dels documents', drive: 'Google Drive no ha deixat desar el document',
 };
 

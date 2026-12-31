@@ -15,7 +15,7 @@ data class Booking(
     val guests: Int? = null, val amount: Long? = null, val settled: Boolean = false, val refunded: Long = 0,
     val was: String = "", val source: String = "", val arrival: String = "", val notes: String = "",
     val stripe: String = "", val link: String = "", val checkin: String = "", val checkout: String = "",
-    val docs: Boolean = false, val police: Boolean = false, val docsFolder: String = "", val ref: String = "",
+    val docs: Boolean = false, val police: Boolean = false, val docsFolder: String = "", val ref: String = "", val docsAsked: String = "",
     val method: String = "", val memo: String = "", val policy: Policy? = null,
 ) {
     val key get() = "$stay|$id"

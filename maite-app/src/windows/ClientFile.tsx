@@ -1,7 +1,7 @@
 // Client file: Resum (where the stay is at and the checklist), Reserva (dates, payment, policy), Client (contact, papers, other stays)
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Button, Checkbox, ListBox, Select, Spinner, Tabs, TextArea, TextField, Label, Input, buttonVariants, type Key } from '@heroui/react';
-import { Mail, Phone, MessageCircle, CreditCard, CalendarDays, Check, FolderOpen, Upload } from 'lucide-react';
+import { Mail, Phone, Send, MessageCircle, CreditCard, CalendarDays, Check, FolderOpen, Upload } from 'lucide-react';
 import { SideSheet } from '../parts/Sheet';
 import { Status } from '../parts/Status';
 import { toastError, done } from '../parts/toast';
@@ -61,16 +61,16 @@ async function save(b: Booking, set: Record<string, unknown>) {
   }
 }
 
-function Row({ ok, title, sub, children, control }: { ok?: boolean; title: ReactNode; sub?: ReactNode; children?: ReactNode; control?: ReactNode }) {
+function Row({ ok, title, sub, children, control, wrap }: { ok?: boolean; title: ReactNode; sub?: ReactNode; children?: ReactNode; control?: ReactNode; wrap?: boolean }) {
   return (
-    <div className="flex items-center gap-3.5 px-4 py-3.5">
+    <div className={`flex items-center gap-3.5 px-4 py-3.5 ${wrap ? 'max-sm:flex-wrap' : ''}`}>
       {control ?? <span className={`grid size-[22px] shrink-0 place-items-center rounded-full ${ok ? 'bg-accent text-accent-foreground' : 'shadow-[inset_0_0_0_1.5px_color-mix(in_oklab,var(--foreground)_38%,transparent)]'}`} aria-hidden="true">{ok && <Check size={13} strokeWidth={3} />}</span>}
       <div className="min-w-0 flex-1"><div className="text-sm font-medium">{title}</div>{sub && <div className="mt-0.5 text-[13px] text-muted">{sub}</div>}</div>
       {children}
     </div>
   );
 }
-function Tick({ b, k, label }: { b: Booking; k: 'settled'; label: string }) {
+function Tick({ b, k, label }: { b: Booking; k: 'settled' | 'police'; label: string }) {
   return (
     <Checkbox isSelected={!!b[k]} onChange={v => save(b, { [k]: v })} aria-label={label} className="shrink-0">
       <Checkbox.Content><Checkbox.Control className="!size-[22px] !rounded-full [&_svg]:!size-3"><Checkbox.Indicator /></Checkbox.Control></Checkbox.Content>
@@ -81,6 +81,13 @@ function Tick({ b, k, label }: { b: Booking; k: 'settled'; label: string }) {
 function Docs({ b }: { b: Booking }) {
   const input = useRef<HTMLInputElement>(null);
   const [left, setLeft] = useState(0);
+  const [asking, setAsking] = useState(false);
+  // The email with the link to upload them goes out by itself a week before (lib/guests.js); this sends it now
+  const ask = async () => {
+    setAsking(true);
+    try { setBooking((await api<{ booking: Booking }>('guests', { method: 'POST', body: { stay: b.stay, id: b.id } })).booking); done("Correu enviat a l'hoste"); } catch (e) { toastError(e); }
+    setAsking(false);
+  };
   const upload = async (files: FileList | null) => {
     const list = [...(files || [])];
     if (!list.length) return;
@@ -93,8 +100,10 @@ function Docs({ b }: { b: Booking }) {
     if (ok) done(ok === 1 ? 'Document desat a Drive' : `${ok} documents desats a Drive`);
   };
   return (
-    <Row ok={hasDocs(b)} title="Documents d'identitat" sub={hasDocs(b) ? `A Google Drive${b.ref ? `, reserva ${b.ref}` : ''}` : 'Puja el DNI o passaport de tots els hostes adults.'}>
-      <div className="flex shrink-0 flex-wrap justify-end gap-1.5">
+    <>
+    <Row wrap ok={hasDocs(b)} title="Documents d'identitat" sub={hasDocs(b) ? `A Google Drive${b.ref ? `, reserva ${b.ref}` : ''}` : b.docsAsked ? `Demanats per correu el ${day(b.docsAsked)}` : 'DNI o passaport de tots els hostes. A les reserves noves es demanen per correu 48 hores abans.'}>
+      <div className="flex shrink-0 flex-wrap gap-1.5 max-sm:w-full max-sm:pl-9 sm:justify-end">
+        {!hasDocs(b) && b.email && b.kind !== 'pending' && b.until >= TODAY && <Button size="sm" variant="secondary" isPending={asking} onPress={ask}><Send size={15} />{b.docsAsked ? "Torna'ls a demanar" : "Demana'ls"}</Button>}
         {b.docsFolder && <a className={btn()} href={b.docsFolder} target="_blank" rel="noopener"><FolderOpen size={15} />Carpeta</a>}
         <Button size="sm" variant="secondary" isPending={left > 0} onPress={() => input.current?.click()}>
           {left > 0 ? <><Spinner size="sm" color="current" />Pujant{left > 1 ? ` (${left})` : ''}</> : <><Upload size={15} />{b.docsFolder ? "Puja'n més" : 'Puja'}</>}
@@ -102,6 +111,8 @@ function Docs({ b }: { b: Booking }) {
         <input ref={input} type="file" multiple accept="image/*,application/pdf" className="hidden" aria-label="Documents d'identitat" onChange={e => upload(e.target.files)} />
       </div>
     </Row>
+    {hasDocs(b) && <Row title="Registre de viatgers" sub={b.police ? 'Enviat' : "Pendent. El termini és de 24 hores des de l'arribada."} control={<Tick b={b} k="police" label="Registre de viatgers enviat" />} />}
+    </>
   );
 }
 function Moment({ b, k, label, when }: { b: Booking; k: 'checkin' | 'checkout'; label: string; when: string }) {

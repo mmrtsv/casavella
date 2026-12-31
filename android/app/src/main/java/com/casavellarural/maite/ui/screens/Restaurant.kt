@@ -158,8 +158,8 @@ private fun Tables(cfg: RestaurantSettings) {
         }
     }
 
-    if (adding) TableForm(cfg, null, date, all, { adding = false }) { t -> put(t); date = t.date }
-    editing?.let { e -> TableForm(cfg, e, date, all, { editing = null }) { t -> put(t); date = t.date } }
+    if (adding) TableForm(cfg, null, date, all, { adding = false }, onSaved = { t -> put(t); date = t.date })
+    editing?.let { e -> TableForm(cfg, e, date, all, { editing = null }, onSaved = { t -> put(t); date = t.date }) }
     cancel?.let { t -> CancelTable(t, { cancel = null }, put) }
 }
 

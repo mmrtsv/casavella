@@ -149,6 +149,7 @@ fun saveCheck(b: Booking, set: Map<String, Any?>) {
             "method" -> now.copy(method = v as String)
             "email" -> now.copy(email = v as String)
             "phone" -> now.copy(phone = v as String)
+            "police" -> now.copy(police = v == true)
             "memo" -> now.copy(memo = v as String)
             else -> now
         }
@@ -243,6 +244,15 @@ private fun Docs(b: Booking) {
     val context = LocalContext.current
     var left by remember { mutableStateOf(0) }
     val scope = rememberCoroutineScope()
+    // The email with the link to upload them goes out by itself a week before (lib/guests.js); this sends it now
+    var asking by remember(b.key) { mutableStateOf(false) }
+    fun ask() {
+        scope.launch {
+            asking = true
+            try { Maite.setBooking(Api.post<BookingResponse>("guests", mapOf("stay" to b.stay, "id" to b.id)).booking); Toasts.done("Correu enviat a l'hoste") } catch (e: Exception) { Toasts.error(e) }
+            asking = false
+        }
+    }
     fun upload(uris: List<Uri>) {
         if (uris.isEmpty()) return
         scope.launch {
@@ -263,7 +273,7 @@ private fun Docs(b: Booking) {
     var shot by remember { mutableStateOf<Uri?>(null) }
     val camera = rememberLauncherForActivityResult(ActivityResultContracts.TakePicture()) { ok -> if (ok) shot?.let { upload(listOf(it)) } }
     Column {
-        Row2(hasDocs(b), "Documents d'identitat", if (hasDocs(b)) "A Google Drive${if (b.ref.isNotEmpty()) ", reserva ${b.ref}" else ""}" else "Puja el DNI o passaport de tots els hostes adults.")
+        Row2(hasDocs(b), "Documents d'identitat", if (hasDocs(b)) "A Google Drive${if (b.ref.isNotEmpty()) ", reserva ${b.ref}" else ""}" else if (b.docsAsked.isNotEmpty()) "Demanats per correu el ${day(b.docsAsked)}" else "DNI o passaport de tots els hostes. A les reserves noves es demanen per correu 48 hores abans.")
         Row(Modifier.fillMaxWidth().padding(start = 48.dp, end = 14.dp, bottom = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             if (left > 0) Row(verticalAlignment = Alignment.CenterVertically) { CircularProgressIndicator(Modifier.size(16.dp), color = T.accent, strokeWidth = 2.dp); Text("  Pujant${if (left > 1) " ($left)" else ""}", style = Type.sm) }
             else {
@@ -271,6 +281,15 @@ private fun Docs(b: Booking) {
                 Btn(if (b.docsFolder.isNotEmpty()) "Puja'n més" else "Puja", { files.launch(arrayOf("image/*", "application/pdf")) }, look = Look.Secondary, icon = R.drawable.ic_upload)
                 if (b.docsFolder.isNotEmpty()) Btn("Carpeta", { open(context, b.docsFolder) }, look = Look.Ghost, icon = R.drawable.ic_folder_open)
             }
+        }
+        if (!hasDocs(b) && b.email.isNotEmpty() && b.kind != "pending" && b.until >= TODAY) Row(Modifier.padding(start = 48.dp, end = 14.dp, bottom = 12.dp)) {
+            Btn(if (b.docsAsked.isNotEmpty()) "Torna'ls a demanar per correu" else "Demana'ls per correu", { if (!asking) ask() }, look = Look.Secondary, icon = R.drawable.ic_mail)
+        }
+        if (hasDocs(b)) {
+            Divider()
+            Row2(null, "Registre de viatgers", if (b.police) "Enviat" else "Pendent. El termini és de 24 hores des de l'arribada.", control = {
+                Checkbox(b.police, { saveCheck(b, mapOf("police" to it)) }, Modifier.size(22.dp), colors = CheckboxDefaults.colors(checkedColor = T.accent, checkmarkColor = T.onAccent))
+            })
         }
     }
 }

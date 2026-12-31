@@ -1,7 +1,7 @@
 // Client file: Resum (where the stay is at and the checklist), Reserva (dates, payment, policy), Client (contact, papers, other stays)
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Button, Checkbox, ListBox, Select, Spinner, Tabs, TextArea, TextField, Label, Input, buttonVariants, type Key } from '@heroui/react';
-import { Mail, Phone, MessageCircle, CreditCard, CalendarDays, Check, FolderOpen, Upload } from 'lucide-react';
+import { Mail, Phone, Send, MessageCircle, CreditCard, CalendarDays, Check, FolderOpen, Upload } from 'lucide-react';
 import { SideSheet } from '../parts/Sheet';
 import { Status } from '../parts/Status';
 import { toastError, done } from '../parts/toast';
@@ -10,7 +10,7 @@ import { allBookings, getState, keyOf, setBooking, shortName, stayName, reload, 
 import { closeDetail, openCancel, openDetail, useUI } from '../lib/ui';
 import { day, euro, longDay, nightsBetween, nitsTxt, range, stamp, TODAY, cap } from '../lib/dates';
 import { atHome, dueList, hasDocs, isBooking, METHOD, PAYTYPE, policyText, SOURCE, WALLET, who } from '../lib/words';
-import type { Booking, Payment } from '../lib/types';
+import type { Booking, Payment, Travellers } from '../lib/types';
 
 const btn = (variant: 'secondary' | 'tertiary' | 'ghost' = 'secondary') => buttonVariants({ variant, size: 'sm' }) as unknown as string;
 const payments: Record<string, Payment> = {};
@@ -70,11 +70,45 @@ function Row({ ok, title, sub, children, control }: { ok?: boolean; title: React
     </div>
   );
 }
-function Tick({ b, k, label }: { b: Booking; k: 'settled'; label: string }) {
+function Tick({ b, k, label }: { b: Booking; k: 'settled' | 'police'; label: string }) {
   return (
     <Checkbox isSelected={!!b[k]} onChange={v => save(b, { [k]: v })} aria-label={label} className="shrink-0">
       <Checkbox.Content><Checkbox.Control className="!size-[22px] !rounded-full [&_svg]:!size-3"><Checkbox.Indicator /></Checkbox.Control></Checkbox.Content>
     </Checkbox>
+  );
+}
+// The travellers' details: the guest fills them in on the web, from the link in the email that goes out a week before
+function Guests({ b }: { b: Booking }) {
+  const [busy, setBusy] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [data, setData] = useState<Travellers | null>(null);
+  const send = async () => {
+    setBusy(true);
+    try { setBooking((await api<{ booking: Booking }>('guests', { method: 'POST', body: { stay: b.stay, id: b.id } })).booking); done('Formulari enviat'); } catch (e) { toastError(e); }
+    setBusy(false);
+  };
+  const show = async () => {
+    if (open) { setOpen(false); return; }
+    setBusy(true);
+    try { setData(await api<Travellers>(`guests?stay=${b.stay}&id=${encodeURIComponent(b.id)}`)); setOpen(true); } catch (e) { toastError(e); }
+    setBusy(false);
+  };
+  const can = b.kind !== 'pending' && !!b.email && b.until >= TODAY;
+  return (
+    <>
+      <Row ok={b.formDone} title="Dades dels viatgers"
+        sub={b.formDone ? (b.formPeople === 1 ? '1 persona' : `${b.formPeople} persones`) : b.formSent ? `Formulari enviat el ${day(b.formSent)}, encara sense omplir` : b.email ? "El formulari s'envia set dies abans de l'arribada." : 'Falta el correu per enviar el formulari.'}>
+        {b.formDone ? <Button size="sm" variant="secondary" isPending={busy} onPress={show}>{open ? 'Amaga' : 'Mostra'}</Button>
+          : can && <Button size="sm" variant="secondary" isPending={busy} onPress={send}><Send size={15} />{b.formSent ? "Torna'l a enviar" : 'Envia ara'}</Button>}
+      </Row>
+      {open && data?.people.map((p, i) => (
+        <div key={i} className="px-4 py-3.5">
+          <h4 className="text-sm font-medium">{p.name}</h4>
+          <dl className="mt-2 grid grid-cols-[130px_1fr] gap-x-4 gap-y-1 text-sm">{p.rows.map(r => <div key={r.k} className="contents"><dt className="text-muted">{r.k}</dt><dd className="min-w-0 select-all break-words">{r.v}</dd></div>)}</dl>
+        </div>
+      ))}
+      {b.formDone && <Row title="Registre als Mossos" sub={b.police ? 'Enviat' : 'Pendent. El termini és de 24 hores des de l\'arribada.'} control={<Tick b={b} k="police" label="Enviat als Mossos" />} />}
+    </>
   );
 }
 // ID documents: done only once photos or PDFs are uploaded to the booking's folder in Google Drive (no ticking by hand)
@@ -93,7 +127,7 @@ function Docs({ b }: { b: Booking }) {
     if (ok) done(ok === 1 ? 'Document desat a Drive' : `${ok} documents desats a Drive`);
   };
   return (
-    <Row ok={hasDocs(b)} title="Documents d'identitat" sub={hasDocs(b) ? `A Google Drive${b.ref ? `, reserva ${b.ref}` : ''}` : 'Puja el DNI o passaport de tots els hostes adults.'}>
+    <Row ok={hasDocs(b)} title="Documents d'identitat" sub={hasDocs(b) ? `A Google Drive${b.ref ? `, reserva ${b.ref}` : ''}` : b.formDone ? 'No calen: ja tens les dades.' : 'Només si no poden omplir el formulari.'}>
       <div className="flex shrink-0 flex-wrap justify-end gap-1.5">
         {b.docsFolder && <a className={btn()} href={b.docsFolder} target="_blank" rel="noopener"><FolderOpen size={15} />Carpeta</a>}
         <Button size="sm" variant="secondary" isPending={left > 0} onPress={() => input.current?.click()}>
@@ -152,6 +186,7 @@ function Overview({ b, toClient }: { b: Booking; toClient: () => void }) {
         {b.kind === 'manual' && <Row title="Cobrada" sub={`${b.amount != null ? euro(b.amount) : 'Sense import'}${b.method ? `, ${METHOD[b.method]}` : ''}`} control={<Tick b={b} k="settled" label="Cobrada" />} />}
         <Row ok={!!b.email} title="Correu" sub={b.email || 'Falta'}><Button size="sm" variant="ghost" onPress={toClient}>{b.email ? 'Canvia' : 'Afegeix'}</Button></Row>
         <Row ok={!!b.phone} title="Telèfon" sub={b.phone || 'Falta'}><Button size="sm" variant="ghost" onPress={toClient}>{b.phone ? 'Canvia' : 'Afegeix'}</Button></Row>
+        <Guests b={b} />
         <Docs b={b} />
         <Moment b={b} k="checkin" label="Check-in" when={`${day(b.first)}, a partir de les ${rules?.checkin || '15:00'}`} />
         <Moment b={b} k="checkout" label="Check-out" when={`${day(b.until)}, abans de les ${rules?.checkout || '11:00'}`} />
@@ -247,6 +282,7 @@ function ClientTab({ b }: { b: Booking }) {
       <Contact b={b} k="email" label="Correu" type="email" />
       <Contact b={b} k="phone" label="Telèfon" type="tel" />
       <div className="divide-y divide-separator overflow-hidden card">
+        <Guests b={b} />
         <Docs b={b} />
       </div>
       <h3 className="pt-2 text-base font-semibold">Altres estades</h3>

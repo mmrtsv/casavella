@@ -12,7 +12,7 @@ object Fake {
         """{"id":"$id","stay":"$stay","first":"${d(a)}","until":"${d(z)}","kind":"$kind","title":"${if (kind == "block") "Tancat: Obres" else name}","blocks":${kind != "cancelled"},"name":"${if (kind == "block") "" else name}"$extra}"""
 
     val bookings = listOf(
-        b("e1", "montserrat", -2, 1, "paid", "Marta Vila", ""","email":"marta.vila@gmail.com","phone":"+34 639 21 44 80","guests":2,"amount":27900,"settled":true,"source":"web","checkin":"${d(-2)}T16:12:00Z","docs":true,"docsFolder":"https://drive.google.com/x","ref":"07""""),
+        b("e1", "montserrat", -2, 1, "paid", "Marta Vila", ""","email":"marta.vila@gmail.com","phone":"+34 639 21 44 80","guests":2,"amount":27900,"settled":true,"source":"web","checkin":"${d(-2)}T16:12:00Z","formSent":"${d(-9)}","formDone":true,"formPeople":2,"docs":true,"docsFolder":"https://drive.google.com/x","ref":"07""""),
         b("e2", "la-pineda", 0, 3, "manual", "Jordi Puig", ""","phone":"+34 650 33 12 09","guests":4,"amount":42000,"settled":false,"source":"phone","arrival":"Cap a les 18 h""""),
         b("e3", "les-vinyes", 2, 5, "paid", "Laura Ferrer", ""","email":"laura.ferrer@outlook.com","phone":"+34 617 88 02 41","guests":3,"amount":38500,"settled":true,"source":"web""""),
         b("e4", "figarot", 4, 6, "pending", "Pau Soler", ""","email":"pau.soler@gmail.com","guests":2,"amount":15960,"source":"web""""),

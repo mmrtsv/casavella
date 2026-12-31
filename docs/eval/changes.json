@@ -1,4 +1,5 @@
 [
  { "date": "2026-12-30", "change": "El enlace de ejemplo de llms.txt lleva fechas futuras y libres en vez del 13 de noviembre de 2026", "questions": ["P10"] },
- { "date": "2026-12-30", "change": "La descripción de las guías y de las páginas de servicio se corta en frases enteras a 160 caracteres para los resultados de búsqueda", "questions": ["P16", "P19", "P7", "P2", "P15"] }
+ { "date": "2026-12-30", "change": "La descripción de las guías y de las páginas de servicio se corta en frases enteras a 160 caracteres para los resultados de búsqueda", "questions": ["P16", "P19", "P7", "P2", "P15"] },
+ { "date": "2026-12-31", "change": "El título de guías y páginas de servicio lleva «(La Casa Vella)» solo si cabe en 65 caracteres; los largos van solos", "questions": ["P16", "P19", "P7", "P5", "P9"] }
 ]

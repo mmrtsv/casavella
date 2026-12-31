@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "items": [
     {
       "from": "2026-12-03",
@@ -99,21 +99,6 @@
         "en": "The 41st edition, at the Escorxador, 10.30 am to 2 pm and 3.30 to 7 pm; mornings only on the 31st, closed on 1 January. €4.20 for a morning or afternoon ticket."
       },
       "url": "https://surtdecasa.cat/centre/agenda/2026/salo-de-la-infancia-digualada/273515"
-    },
-    {
-      "from": "2026-12-28",
-      "place": "Igualada",
-      "title": {
-        "ca": "Arribada del Patge Faruk a Igualada",
-        "es": "Llegada del Paje Faruk a Igualada",
-        "en": "Arrival of Page Faruk in Igualada"
-      },
-      "text": {
-        "ca": "El patge dels Reis arriba al Pavelló Les Comes a les 18 h, dins la Festa de Reis d'Igualada.",
-        "es": "El paje de los Reyes llega al Pavelló Les Comes a las 18 h, dentro de la Festa de Reis de Igualada.",
-        "en": "The Three Kings' page arrives at the Pavelló Les Comes at 6 pm, part of Igualada's Three Kings festival."
-      },
-      "url": "https://reisdigualada.cat/"
     },
     {
       "from": "2026-12-31",

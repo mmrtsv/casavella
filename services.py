@@ -163,7 +163,7 @@ def build(root, dist, site):
             ld = {'@context': 'https://schema.org', '@graph': graph}
             out = dist / pg['path'][lang].strip('/')
             out.mkdir(parents=True, exist_ok=True)
-            html_doc = guides.page(site, lang, f'{pg["title"][lang]} (La Casa Vella)', pg['description'][lang], pg['path'][lang],
+            html_doc = guides.page(site, lang, guides.meta_title(pg["title"][lang]), pg['description'][lang], pg['path'][lang],
                                    alternates, ld, main, pg['image']).replace('<meta property="og:type" content="article">', '<meta property="og:type" content="website">')
             (out / 'index.html').write_text(html_doc, encoding='utf-8')
     return entries, links

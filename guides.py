@@ -135,6 +135,13 @@ def url(g, lang):
     return BASE[lang] + g['slug'][lang] + '/'
 
 
+def meta_title(title, limit=65):
+    """The title with the house's name after it, when both fit where Google cuts titles (about 60 characters). A longer title
+    goes alone: its first words are the ones that show, and Google adds the site's name itself."""
+    full = f'{title} (La Casa Vella)'
+    return full if len(full) <= limit else title
+
+
 def meta_description(text, limit=160):
     """The description as search results show it: whole sentences up to about 160 characters, where Google cuts. A first
     sentence that is longer or too short to stand alone is cut at a word and ends in an ellipsis. The page keeps the full text."""
@@ -228,7 +235,7 @@ def build(root, dist, site):
                     {'@type': 'ListItem', 'position': 3, 'name': g['title'][lang], 'item': f'{site}{url(g, lang)}'}]}]}
             out = dist / url(g, lang).strip('/')
             out.mkdir(parents=True, exist_ok=True)
-            (out / 'index.html').write_text(page(site, lang, f'{g["title"][lang]} (La Casa Vella)', g['description'][lang], url(g, lang),
+            (out / 'index.html').write_text(page(site, lang, meta_title(g["title"][lang]), g['description'][lang], url(g, lang),
                                                  alternates, ld, main, g['image']), encoding='utf-8')
     for lang in LANGS:
         w = WORDS[lang]

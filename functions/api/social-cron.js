@@ -20,7 +20,7 @@ export async function onRequestPost({ request, env }) {
   if (!secret || request.headers.get('authorization') !== 'Bearer ' + secret) return json({ error: 'access' }, 401);
   // The review emails go out once a day; most calls return straight away
   const reviews = await sendReviewRequests(env).catch(e => ({ error: e.message }));
-  // The guests' ID documents, asked for days before each arrival (once an hour)
+  // The guests' ID documents, asked for 48 hours before each check-in
   const documents = await askDueDocs(env).catch(e => ({ error: e.message }));
   const plan = await tick(env).catch(e => ({ error: e.message }));
   const published = await runDue(env).catch(e => ({ error: e.message }));

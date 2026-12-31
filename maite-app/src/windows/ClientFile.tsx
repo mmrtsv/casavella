@@ -101,7 +101,7 @@ function Docs({ b }: { b: Booking }) {
   };
   return (
     <>
-    <Row wrap ok={hasDocs(b)} title="Documents d'identitat" sub={hasDocs(b) ? `A Google Drive${b.ref ? `, reserva ${b.ref}` : ''}` : b.docsAsked ? `Demanats per correu el ${day(b.docsAsked)}` : 'DNI o passaport de tots els hostes. A les reserves noves es demanen per correu set dies abans.'}>
+    <Row wrap ok={hasDocs(b)} title="Documents d'identitat" sub={hasDocs(b) ? `A Google Drive${b.ref ? `, reserva ${b.ref}` : ''}` : b.docsAsked ? `Demanats per correu el ${day(b.docsAsked)}` : 'DNI o passaport de tots els hostes. A les reserves noves es demanen per correu 48 hores abans.'}>
       <div className="flex shrink-0 flex-wrap gap-1.5 max-sm:w-full max-sm:pl-9 sm:justify-end">
         {!hasDocs(b) && b.email && b.kind !== 'pending' && b.until >= TODAY && <Button size="sm" variant="secondary" isPending={asking} onPress={ask}><Send size={15} />{b.docsAsked ? "Torna'ls a demanar" : "Demana'ls"}</Button>}
         {b.docsFolder && <a className={btn()} href={b.docsFolder} target="_blank" rel="noopener"><FolderOpen size={15} />Carpeta</a>}
@@ -111,7 +111,7 @@ function Docs({ b }: { b: Booking }) {
         <input ref={input} type="file" multiple accept="image/*,application/pdf" className="hidden" aria-label="Documents d'identitat" onChange={e => upload(e.target.files)} />
       </div>
     </Row>
-    {hasDocs(b) && <Row title="Registre als Mossos" sub={b.police ? 'Enviat' : "Pendent. El termini és de 24 hores des de l'arribada."} control={<Tick b={b} k="police" label="Enviat als Mossos" />} />}
+    {hasDocs(b) && <Row title="Registre de viatgers" sub={b.police ? 'Enviat' : "Pendent. El termini és de 24 hores des de l'arribada."} control={<Tick b={b} k="police" label="Registre de viatgers enviat" />} />}
     </>
   );
 }

@@ -273,7 +273,7 @@ private fun Docs(b: Booking) {
     var shot by remember { mutableStateOf<Uri?>(null) }
     val camera = rememberLauncherForActivityResult(ActivityResultContracts.TakePicture()) { ok -> if (ok) shot?.let { upload(listOf(it)) } }
     Column {
-        Row2(hasDocs(b), "Documents d'identitat", if (hasDocs(b)) "A Google Drive${if (b.ref.isNotEmpty()) ", reserva ${b.ref}" else ""}" else if (b.docsAsked.isNotEmpty()) "Demanats per correu el ${day(b.docsAsked)}" else "DNI o passaport de tots els hostes. A les reserves noves es demanen per correu set dies abans.")
+        Row2(hasDocs(b), "Documents d'identitat", if (hasDocs(b)) "A Google Drive${if (b.ref.isNotEmpty()) ", reserva ${b.ref}" else ""}" else if (b.docsAsked.isNotEmpty()) "Demanats per correu el ${day(b.docsAsked)}" else "DNI o passaport de tots els hostes. A les reserves noves es demanen per correu 48 hores abans.")
         Row(Modifier.fillMaxWidth().padding(start = 48.dp, end = 14.dp, bottom = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             if (left > 0) Row(verticalAlignment = Alignment.CenterVertically) { CircularProgressIndicator(Modifier.size(16.dp), color = T.accent, strokeWidth = 2.dp); Text("  Pujant${if (left > 1) " ($left)" else ""}", style = Type.sm) }
             else {
@@ -287,7 +287,7 @@ private fun Docs(b: Booking) {
         }
         if (hasDocs(b)) {
             Divider()
-            Row2(null, "Registre als Mossos", if (b.police) "Enviat" else "Pendent. El termini és de 24 hores des de l'arribada.", control = {
+            Row2(null, "Registre de viatgers", if (b.police) "Enviat" else "Pendent. El termini és de 24 hores des de l'arribada.", control = {
                 Checkbox(b.police, { saveCheck(b, mapOf("police" to it)) }, Modifier.size(22.dp), colors = CheckboxDefaults.colors(checkedColor = T.accent, checkmarkColor = T.onAccent))
             })
         }

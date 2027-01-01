@@ -23,17 +23,17 @@ HOME = {'ca': '/', 'es': '/es/', 'en': '/en/'}
 LANG_NAME = {'ca': 'Català', 'es': 'Español', 'en': 'English'}
 OG_LOCALE = {'ca': 'ca_ES', 'es': 'es_ES', 'en': 'en_GB'}
 WORDS = {
-    'ca': {'guides': "Guies de l'entorn", 'guides_intro': "Què fer a prop del Bedorc, amb les dades comprovades i les fonts.",
+    'ca': {'guides': "Guies de l'entorn", 'guides_intro': "Què fer a prop del Bedorc, amb les dades comprovades i les fonts.", 'guides_meta': "Guies de l'entorn de La Casa Vella, al Bedorc (Piera): Montserrat, les caves de Sant Sadurní, calçots, caminades, Capellades i Igualada, amb les fonts.",
            'updated': 'Actualitzada el', 'sources': 'Fonts', 'book': 'Reservar', 'stay': 'Dormir a La Casa Vella',
            'stay_text': "Casa de poble de 1898 al Bedorc, amb dos apartaments i dues habitacions, a {m} minuts en cotxe.",
            'stay_text_plain': "Casa de poble de 1898 al Bedorc, amb dos apartaments i dues habitacions.",
            'by_car': 'A {m} min de casa', 'home': 'Inici', 'home_label': 'Guies', 'home_title': 'Per preparar la visita', 'lang': 'Idioma'},
-    'es': {'guides': 'Guías del entorno', 'guides_intro': 'Qué hacer cerca de El Bedorc, con los datos comprobados y las fuentes.',
+    'es': {'guides': 'Guías del entorno', 'guides_intro': 'Qué hacer cerca de El Bedorc, con los datos comprobados y las fuentes.', 'guides_meta': 'Guías del entorno de La Casa Vella, en El Bedorc (Piera): Montserrat, las cavas de Sant Sadurní, calçots, caminatas, Capellades e Igualada, con sus fuentes.',
            'updated': 'Actualizada el', 'sources': 'Fuentes', 'book': 'Reservar', 'stay': 'Dormir en La Casa Vella',
            'stay_text': 'Casa de pueblo de 1898 en El Bedorc, con dos apartamentos y dos habitaciones, a {m} minutos en coche.',
            'stay_text_plain': 'Casa de pueblo de 1898 en El Bedorc, con dos apartamentos y dos habitaciones.',
            'by_car': 'A {m} min de casa', 'home': 'Inicio', 'home_label': 'Guías', 'home_title': 'Para preparar la visita', 'lang': 'Idioma'},
-    'en': {'guides': 'Guides to the area', 'guides_intro': 'What to do near El Bedorc, with checked facts and their sources.',
+    'en': {'guides': 'Guides to the area', 'guides_intro': 'What to do near El Bedorc, with checked facts and their sources.', 'guides_meta': 'Guides to the area around La Casa Vella in El Bedorc (Piera): Montserrat, the Sant Sadurní cava cellars, calçots, walks, Capellades and Igualada, with sources.',
            'updated': 'Updated', 'sources': 'Sources', 'book': 'Book', 'stay': 'Stay at La Casa Vella',
            'stay_text': 'An 1898 village house in El Bedorc with two apartments and two rooms, a {m}-minute drive away.',
            'stay_text_plain': 'An 1898 village house in El Bedorc with two apartments and two rooms.',
@@ -246,7 +246,7 @@ def build(root, dist, site):
               'hasPart': [{'@type': 'Article', 'headline': g['title'][lang], 'url': f'{site}{url(g, lang)}'} for g in guides]}
         out = dist / BASE[lang].strip('/')
         out.mkdir(parents=True, exist_ok=True)
-        (out / 'index.html').write_text(page(site, lang, f'{w["guides"]} (La Casa Vella)', w['guides_intro'], BASE[lang], BASE, ld, main), encoding='utf-8')
+        (out / 'index.html').write_text(page(site, lang, f'{w["guides"]} (La Casa Vella)', w['guides_meta'], BASE[lang], BASE, ld, main), encoding='utf-8')
         cards = ''.join(f'      <article><span class="label">{w["by_car"].format(m=g["minutes"]) if g.get("minutes") else w["home_label"]}</span>'
                         f'<h3><a href="{url(g, lang)}">{e(g["title"][lang])}</a></h3><p>{e(g["description"][lang])}</p></article>\n' for g in guides[:6])
         blocks[lang] = (f'    <div class="seal-head"><span class="label">{w["home_label"]}</span><h3>{w["home_title"]}</h3></div>\n'
